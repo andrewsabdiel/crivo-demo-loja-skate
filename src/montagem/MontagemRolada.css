@@ -1,0 +1,201 @@
+/* Montagem guiada pela rolagem (prefixo mr-). Palco preso por position: sticky, um trecho de rolagem por etapa. */
+.mr {
+  --mr-trecho: 75svh;
+  --mr-proporcao: 1.6; /* pc 16:10 */
+  position: relative;
+  height: calc(100vh + (var(--mr-n) - 1) * 75vh);
+  height: calc(100svh + (var(--mr-n) - 1) * var(--mr-trecho));
+}
+@media (max-width: 699px) {
+  .mr { --mr-proporcao: 0.8; } /* cel 4:5 */
+}
+
+.mr-palco {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  padding-top: calc(var(--cabecalho) + var(--espaco-4));
+  padding-bottom: max(var(--espaco-4), env(safe-area-inset-bottom));
+}
+.mr-grade {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: var(--largura-max);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--espaco-3);
+}
+
+/* ---------- mídia: painel arredondado com o vídeo embaixo e as fotos paradas por cima ---------- */
+.mr-moldura {
+  flex: 1 1 0;
+  min-height: 160px;
+  /* empilhado: nunca mais alta que a mídia na largura toda; a sobra se divide em cima e embaixo do grupo */
+  max-height: calc((min(100vw, var(--largura-max)) - 2 * var(--margem)) / var(--mr-proporcao));
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.mr-midia {
+  position: relative;
+  width: min(100cqw, 100cqh * var(--mr-proporcao));
+  aspect-ratio: var(--mr-proporcao);
+  border-radius: var(--raio-g);
+  overflow: hidden;
+  background: color-mix(in oklab, var(--giz) 45%, var(--base));
+  /* isola a pintura: as fotos trocam sem repintar o resto do palco */
+  isolation: isolate;
+}
+.mr-video,
+.mr-foto,
+.mr-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mr-video { z-index: 0; }
+.mr-foto { opacity: 0; transition: opacity 0s; }
+/* modo vídeo: a foto sai seca quando o trecho começa (é o mesmo quadro) e entra em fade quando o vídeo para */
+.mr-foto[data-on] {
+  opacity: 1;
+  z-index: 2;
+  transition: opacity 180ms var(--curva-saida);
+}
+/* modo imagens: a anterior fica embaixo enquanto a nova entra */
+.mr[data-modo="imagens"] .mr-foto[data-on] { transition-duration: 320ms; }
+.mr[data-modo="imagens"] .mr-foto[data-antes] { opacity: 1; z-index: 1; }
+
+/* ---------- guia: indicador de etapas e texto da etapa ---------- */
+.mr-guia {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  min-width: 0;
+}
+.mr-etapas ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--espaco-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* o foco não some atrás da borda da fileira */
+  padding-block: 4px;
+  margin-block: -4px;
+  scroll-padding-inline: var(--espaco-4);
+  position: relative;
+}
+.mr-etapas ol::-webkit-scrollbar { display: none; }
+@media (max-width: 1099px) {
+  /* a fileira sangra até a borda da tela e some em fade nas pontas: dá para ver que ela rola */
+  .mr-etapas ol {
+    margin-inline: calc(-1 * var(--margem));
+    padding-inline: var(--margem);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--margem), #000 calc(100% - var(--margem)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--margem), #000 calc(100% - var(--margem)), transparent);
+  }
+}
+.mr-etapa {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-height: var(--alvo);
+  padding: 0 var(--espaco-4);
+  border: 0;
+  border-radius: var(--raio-capsula);
+  background: color-mix(in oklab, var(--tinta) 7%, transparent);
+  color: var(--tinta);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color var(--rapido), color var(--rapido);
+}
+.mr-etapa:hover { background: color-mix(in oklab, var(--tinta) 13%, transparent); }
+.mr-etapa[aria-current="step"] { background: var(--tinta); color: var(--giz); }
+.mr-etapa-ponto {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.mr-etapa[aria-current="step"] .mr-etapa-ponto { background: var(--fita); box-shadow: none; }
+
+.mr-texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  animation: mr-entra var(--medio) var(--curva-saida);
+}
+.mr-sobre {
+  font-size: var(--t-pequeno);
+  font-weight: 600;
+  color: var(--apagado);
+  font-variant-numeric: tabular-nums;
+}
+.mr-titulo { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); }
+.mr-linha {
+  color: var(--apoio);
+  max-width: 40ch;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+@keyframes mr-entra {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+.mr-lado { min-width: 0; }
+
+/* ---------- computador: guia | mídia | compra ---------- */
+@media (min-width: 1100px) {
+  .mr-palco { padding-top: calc(var(--cabecalho) + var(--espaco-6)); padding-bottom: var(--espaco-8); }
+  .mr-grade {
+    display: grid;
+    grid-template-columns: minmax(190px, 0.75fr) minmax(0, 3fr) minmax(280px, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "guia midia lado";
+    column-gap: var(--espaco-8);
+    align-items: center;
+  }
+  .mr-moldura { grid-area: midia; align-self: stretch; min-height: 0; max-height: none; }
+  .mr-guia { grid-area: guia; gap: var(--espaco-8); }
+  .mr-lado { grid-area: lado; }
+  .mr-etapas ol { flex-direction: column; align-items: flex-start; overflow: visible; gap: var(--espaco-1); }
+  .mr-linha { font-size: 1rem; }
+  /* altura fixa: a lista de etapas não pula quando o texto muda de tamanho */
+  .mr-texto { min-height: 10.5rem; }
+}
+
+/* ---------- celular deitado e telas baixas: mídia | guia e compra ---------- */
+@media (max-width: 1099px) and (max-height: 560px) and (orientation: landscape) {
+  .mr-palco { padding-top: calc(var(--cabecalho) + var(--espaco-2)); padding-bottom: var(--espaco-2); }
+  .mr-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: "midia guia" "midia lado";
+    gap: var(--espaco-2) var(--espaco-4);
+  }
+  .mr-moldura { grid-area: midia; min-height: 0; max-height: none; align-self: stretch; }
+  .mr-guia { grid-area: guia; align-self: center; }
+  .mr-etapas ol { margin-inline: 0; padding-inline: 0; }
+  .mr-lado { grid-area: lado; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-foto[data-on],
+  .mr[data-modo="imagens"] .mr-foto[data-on] { transition-duration: var(--rapido); }
+  .mr-texto { animation: mr-entra-reduzido var(--rapido) linear; }
+  .mr-etapa { transition: none; }
+}
+@keyframes mr-entra-reduzido {
+  from { opacity: 0; }
+}

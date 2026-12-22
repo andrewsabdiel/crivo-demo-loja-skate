@@ -1,0 +1,287 @@
+/* Drop: fundo noite, texto giz, refletor de pista na cor da peça (escopo §7 e §9). */
+@property --drop-luz {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fce84a;
+}
+
+.drop {
+  --drop-arrasto: 0;
+  background: var(--noite);
+  color: var(--giz);
+  min-height: 100svh;
+  padding-top: calc(var(--cabecalho) + var(--espaco-6));
+  padding-bottom: var(--espaco-12);
+  overflow: clip;
+  transition: --drop-luz var(--lento) var(--curva-saida);
+}
+
+.drop-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--espaco-6);
+}
+
+/* ---------- texto ---------- */
+.drop-texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  min-width: 0;
+}
+.drop-sobretitulo {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--giz-apoio);
+}
+.drop-nome {
+  font-size: var(--t-display-1);
+  font-weight: 800;
+  padding-inline-end: 0.08em;
+  overflow-wrap: anywhere;
+}
+.drop-troca { display: inline-block; animation: drop-texto-entra var(--medio) var(--curva-saida) both; }
+.drop-legenda {
+  max-width: 32ch;
+  font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem);
+  line-height: 1.45;
+  color: var(--giz-apoio);
+}
+.drop-legenda strong { color: var(--giz); font-weight: 700; }
+.drop-preco-linha {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: var(--espaco-4);
+  row-gap: var(--espaco-1);
+  margin-top: var(--espaco-1);
+}
+.drop-preco {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.drop-parcelas { font-size: var(--t-pequeno); color: var(--giz-apoio); }
+
+/* ---------- compra ---------- */
+.drop-compra {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-6);
+  max-width: 30rem;
+}
+.drop-acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espaco-3) var(--espaco-6);
+}
+.drop-botao-compra {
+  min-height: 56px;
+  padding-inline: var(--espaco-6);
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 1.3125rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.drop-link {
+  min-height: var(--alvo);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--giz);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.drop-link:hover { text-decoration-color: var(--drop-luz); }
+
+/* ---------- carrossel: palco com o refletor ---------- */
+.drop-carrossel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-width: 0;
+}
+.drop-palco {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 52svh, 420px);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: var(--raio-g);
+}
+.drop-palco[data-arrastando] { cursor: grabbing; }
+.drop-palco:focus-visible { outline-offset: 6px; }
+
+.drop-luz { position: absolute; inset: 0; pointer-events: none; }
+.drop-luz > span { position: absolute; left: 50%; translate: -50% 0; }
+.drop-lampada {
+  top: 0;
+  width: 52px;
+  height: 22px;
+  border-radius: 6px 6px 14px 14px;
+  background: color-mix(in oklab, var(--noite) 70%, var(--giz-apagado));
+  box-shadow: inset 0 -6px 0 var(--drop-luz);
+}
+.drop-facho {
+  top: 18px;
+  bottom: 12%;
+  width: min(95%, 640px);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg in oklab, var(--drop-luz) 0%, color-mix(in oklab, var(--noite) 0%, transparent) 92%);
+  opacity: 0.5;
+}
+.drop-halo {
+  top: 20%;
+  width: min(90%, 600px);
+  height: 70%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side in oklab, color-mix(in oklab, var(--drop-luz) 35%, transparent) 0%, transparent 100%);
+}
+.drop-poca {
+  bottom: 2%;
+  width: min(100%, 700px);
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side in oklab, var(--drop-luz) 0%, transparent 100%);
+  opacity: 0.8;
+}
+.drop-sombra {
+  bottom: 8%;
+  width: 34%;
+  max-width: 220px;
+  height: 5%;
+  border-radius: 50%;
+  background: rgb(1 20 28 / 0.55);
+  filter: blur(6px);
+}
+
+.drop-peca {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12%;
+  bottom: 9%;
+  display: flex;
+  justify-content: center;
+  transform: translateX(calc(var(--drop-arrasto) * 0.6px));
+  transition: transform var(--medio) var(--curva-mola);
+}
+.drop-palco[data-arrastando] .drop-peca { transition: none; }
+.drop-giro {
+  height: 100%;
+  transform: perspective(1400px) rotateX(10deg) rotateY(calc(-24deg + var(--drop-arrasto) * 0.12deg)) rotateZ(-8deg);
+  transition: transform var(--medio) var(--curva-saida);
+}
+.drop-palco[data-arrastando] .drop-giro { transition: none; }
+.drop-peca--entra { animation: drop-entra var(--lento) var(--curva-saida) both; }
+.drop-peca--sai { animation: drop-sai var(--medio) var(--curva-saida) both; pointer-events: none; }
+
+@keyframes drop-entra {
+  from { opacity: 0; translate: calc(var(--drop-dir) * 90px) 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes drop-sai {
+  from { opacity: 1; translate: 0 0; }
+  to { opacity: 0; translate: calc(var(--drop-dir) * -90px) 0; }
+}
+@keyframes drop-texto-entra {
+  from { opacity: 0; translate: 0 0.12em; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes drop-so-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.drop-dica {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  font-size: 0.8125rem;
+  color: var(--giz-apoio);
+}
+.drop-dica-cel { display: none; }
+
+/* ---------- barra do celular ---------- */
+.drop-barra { display: none; }
+
+/* Celular (faixa compacta): título, peça e pontos, larguras e "Adicionar"; a ação principal vai para a barra fixa. */
+@media (max-width: 759px) {
+  .drop { padding-bottom: 0; }
+  .drop-palco { height: clamp(280px, 44svh, 360px); }
+  .drop-dica-pc { display: none; }
+  .drop-dica-cel { display: inline; }
+  .drop-so-largo { display: none; }
+  .drop-compra { gap: var(--espaco-3); }
+  .drop-barra {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin-inline: calc(var(--margem) * -1);
+    margin-top: var(--espaco-6);
+    padding: var(--espaco-3) var(--espaco-3) calc(var(--espaco-4) + env(safe-area-inset-bottom));
+  }
+  .drop-barra-vidro {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+    padding: var(--espaco-2) var(--espaco-2) var(--espaco-2) var(--espaco-4);
+    border-radius: var(--raio-capsula);
+    background: color-mix(in oklab, var(--noite) 72%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, var(--giz) 16%, transparent), 0 10px 30px -12px rgb(0 0 0 / 0.6);
+  }
+  .drop-barra-preco { flex: none; display: flex; flex-direction: column; gap: 2px; }
+  .drop-barra-preco .drop-preco { font-size: 1.75rem; }
+  .drop-barra-preco .drop-parcelas { font-size: 0.8125rem; }
+  .drop-barra .drop-botao-compra { margin-left: auto; padding-inline: var(--espaco-4); font-size: 1.0625rem; }
+}
+/* Tela bem estreita: o botão da barra quebra em duas linhas para o preço caber. */
+@media (max-width: 359px) {
+  .drop-barra .drop-botao-compra { min-width: 0; white-space: normal; text-align: center; font-size: 1rem; }
+}
+@media (max-width: 759px) and (prefers-reduced-transparency: reduce) {
+  .drop-barra-vidro { background: var(--noite); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Faixa larga: texto e compra nas colunas 1 a 5, peça e luz nas colunas 6 a 12. */
+@media (min-width: 1100px) {
+  .drop-grade {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 1fr auto;
+    column-gap: 24px;
+    row-gap: var(--espaco-8);
+    min-height: calc(100svh - var(--cabecalho) - var(--espaco-6) - var(--espaco-12));
+  }
+  .drop-texto { grid-column: 1 / span 5; grid-row: 1; align-self: end; }
+  .drop-compra { grid-column: 1 / span 5; grid-row: 2; align-self: start; }
+  .drop-carrossel { grid-column: 6 / -1; grid-row: 1 / span 2; align-self: center; }
+  .drop-palco { height: clamp(460px, 68svh, 700px); }
+}
+
+/* Movimento reduzido: troca só em fade curto, sem deslocamento, sem acompanhar o arrasto. */
+@media (prefers-reduced-motion: reduce) {
+  .drop { transition-duration: var(--rapido); }
+  .drop-peca--entra,
+  .drop-troca { animation: drop-so-fade var(--rapido) linear both; }
+  .drop-peca, .drop-giro { transition: none; }
+  .drop-peca { transform: none; }
+  .drop-giro { transform: perspective(1400px) rotateX(10deg) rotateY(-24deg) rotateZ(-8deg); }
+}

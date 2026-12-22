@@ -1,0 +1,41 @@
+.vt-barra {
+  position: sticky;
+  /* respiro de 8 px sob o cabeçalho (o cabeçalho mede 72 px no computador e 56 no celular) */
+  top: calc(var(--cabecalho) + var(--espaco-2));
+  z-index: 12;
+  padding: 6px;
+}
+
+.vt-barra-larga { display: flex; align-items: center; gap: var(--espaco-3); }
+.vt-barra-estreita { display: none; gap: var(--espaco-2); }
+
+.vt-segmentado {
+  flex: 1; min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.vt-segmento {
+  min-width: 0; min-height: var(--alvo); padding: 0 6px;
+  border: 0; border-radius: var(--raio-capsula);
+  background: transparent; color: var(--tinta);
+  box-shadow: inset 0 0 0 2px var(--tinta);
+  font-size: 0.9375rem; font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: background-color var(--rapido), color var(--rapido), transform var(--rapido) var(--curva-saida);
+}
+.vt-segmento:hover { background: color-mix(in oklab, var(--giz) 70%, transparent); }
+.vt-segmento:active { transform: scale(0.97); }
+.vt-segmento[aria-pressed="true"] { background: var(--tinta); color: var(--giz); }
+
+.vt-barra-preco { flex: none; }
+.vt-barra-preco .vt-menu-botao { min-width: 7.5rem; }
+
+@media (max-width: 759px) {
+  .vt-barra-larga { display: none; }
+  .vt-barra-estreita { display: flex; }
+  .vt-barra-categoria { flex: 1.45 1 0; }
+  .vt-barra-preco-cel { flex: 1 1 0; }
+  .vt-barra-estreita .vt-menu-botao { padding: 0 var(--espaco-3); font-size: 0.9rem; }
+  .vt-barra-estreita .vt-menu-painel { min-width: min(15rem, calc(100vw - 2 * var(--margem) - 12px)); }
+}

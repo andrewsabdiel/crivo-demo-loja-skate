@@ -1,0 +1,74 @@
+import { useEffect, useRef, type RefObject } from "react";
+import { movimentoReduzido } from "./movimento.ts";
+import "./dialogo.css";
+
+/**
+ * Liga um <dialog> modal ao estado "aberta": abre com showModal (foco preso pelo navegador),
+ * fecha com animação curta (interrompível: reabrir no meio do caminho volta da posição atual),
+ * Esc e clique no véu chamam fechar(), e o foco volta para quem abriu (ou para voltarFoco()).
+ */
+export function useDialogoAnimado(
+  ref: RefObject<HTMLDialogElement | null>,
+  aberta: boolean,
+  fechar: () => void,
+  voltarFoco: () => HTMLElement | null,
+): void {
+  const origem = useRef<HTMLElement | null>(null);
+  const fecharRef = useRef(fechar);
+  const voltarRef = useRef(voltarFoco);
+  const abertaRef = useRef(aberta);
+  fecharRef.current = fechar;
+  voltarRef.current = voltarFoco;
+  abertaRef.current = aberta;
+
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (aberta) {
+      d.classList.remove("dlg-saindo");
+      if (!d.open) {
+        const ativo = document.activeElement;
+        origem.current = ativo instanceof HTMLElement && ativo !== document.body ? ativo : null;
+        d.showModal();
+      }
+      return;
+    }
+    if (!d.open) return;
+    d.classList.add("dlg-saindo");
+    const t = window.setTimeout(() => {
+      d.classList.remove("dlg-saindo");
+      d.close();
+    }, movimentoReduzido() ? 160 : 280);
+    return () => window.clearTimeout(t);
+  }, [aberta, ref]);
+
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    const aoCancelar = (e: Event) => {
+      e.preventDefault();
+      fecharRef.current();
+    };
+    const aoFechar = () => {
+      d.classList.remove("dlg-saindo");
+      if (abertaRef.current) fecharRef.current();
+      const alvo = origem.current && origem.current.isConnected ? origem.current : voltarRef.current();
+      origem.current = null;
+      alvo?.focus({ preventScroll: true });
+    };
+    const aoClicar = (e: MouseEvent) => {
+      if (e.target !== d) return;
+      const r = d.getBoundingClientRect();
+      const fora = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      if (fora) fecharRef.current();
+    };
+    d.addEventListener("cancel", aoCancelar);
+    d.addEventListener("close", aoFechar);
+    d.addEventListener("click", aoClicar);
+    return () => {
+      d.removeEventListener("cancel", aoCancelar);
+      d.removeEventListener("close", aoFechar);
+      d.removeEventListener("click", aoClicar);
+    };
+  }, [ref]);
+}

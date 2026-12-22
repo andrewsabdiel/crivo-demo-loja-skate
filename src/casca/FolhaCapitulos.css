@@ -1,0 +1,66 @@
+.fol {
+  --fol-degrau: clamp(1.5rem, 8vw, 2.25rem);
+  padding: var(--espaco-4) var(--margem) calc(var(--espaco-8) + env(safe-area-inset-bottom));
+  max-height: 92dvh;
+  overflow: auto;
+}
+.fol-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--espaco-2); }
+.fol-titulo {
+  font-size: var(--t-pequeno);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--apoio);
+}
+.fol-fechar {
+  display: inline-grid;
+  place-items: center;
+  width: var(--alvo);
+  height: var(--alvo);
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--tinta) 8%, transparent);
+  color: var(--tinta);
+}
+
+.fol-escada { position: relative; }
+.fol-corrimao {
+  position: absolute;
+  left: 0.5rem;
+  top: 10px;
+  width: calc(4 * var(--fol-degrau) + 1.75rem);
+  height: calc(100% - 12px);
+  overflow: visible;
+  pointer-events: none;
+}
+.fol-corrimao path { fill: none; stroke: var(--tinta); stroke-width: 2; stroke-linecap: round; opacity: 0.4; }
+
+.fol-lista { position: relative; list-style: none; margin: 0; padding: 0 0 0 2.75rem; display: flex; flex-direction: column; }
+.fol-lista a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-height: 52px;
+  color: var(--tinta);
+  text-decoration: none;
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: clamp(2rem, 1.4rem + 3vw, 2.5rem);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  padding-inline-end: 0.08em;
+}
+.fol-skate { display: inline-flex; color: var(--acento); }
+
+.fol-selo {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  margin-top: var(--espaco-6);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--apoio);
+}
+.fol-ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--acento); flex: none; }

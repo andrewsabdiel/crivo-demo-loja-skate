@@ -1,0 +1,69 @@
+/* Segmentado de larguras (Drop no escuro, "Monte o seu" no claro). */
+.drop-largura {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+.drop-largura-legenda {
+  padding: 0;
+  margin-bottom: var(--espaco-2);
+  font-size: var(--t-pequeno);
+  font-weight: 600;
+}
+.drop-largura-celulas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espaco-2);
+}
+.drop-largura-celula {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: var(--alvo);
+  border-radius: var(--raio-capsula);
+  box-shadow: inset 0 0 0 2px currentColor;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--rapido), color var(--rapido);
+}
+.drop-largura-celula input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.drop-largura-celula:has(input:checked) {
+  background: var(--tinta);
+  color: var(--giz);
+  box-shadow: none;
+}
+.no-escuro .drop-largura-celula:has(input:checked) {
+  background: var(--giz);
+  color: var(--tinta);
+}
+.drop-largura-celula:has(input:focus-visible) {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+.no-escuro .drop-largura-celula:has(input:focus-visible) { outline-color: var(--giz); }
+.drop-largura-celula[data-situacao="esgotado"],
+.drop-largura-celula[data-situacao="sem"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, currentColor 45%, transparent);
+}
+.drop-largura-celula[data-situacao="esgotado"] span { text-decoration: line-through; text-decoration-thickness: 2px; }
+.drop-largura-nota {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--apoio);
+}
+.no-escuro .drop-largura-nota { color: var(--giz-apoio); }
+.drop-largura-nota--esgotado { color: var(--critico); font-weight: 600; }
+.no-escuro .drop-largura-nota--esgotado { color: var(--critico-escuro); }

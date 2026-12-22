@@ -1,0 +1,176 @@
+/* Folha do detalhe: raio 20 com respiro 16, conteúdo com raio 4 (cantos concêntricos). */
+.vt-det {
+  width: min(880px, calc(100vw - 2 * var(--margem)));
+  max-width: none;
+  max-height: min(640px, calc(100svh - 2 * var(--margem)));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--raio-g);
+  background: var(--base);
+  color: var(--tinta);
+  box-shadow: 0 30px 80px -20px rgb(1 35 47 / 0.45);
+  overflow: hidden;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--medio) var(--curva-saida),
+    transform var(--medio) var(--curva-saida),
+    overlay var(--medio) allow-discrete,
+    display var(--medio) allow-discrete;
+}
+.vt-det[data-fechando] { opacity: 0; transform: translateY(16px) scale(0.98); }
+@starting-style {
+  .vt-det[open] { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+
+/* Véu de tinta a 55% (#0b151c = --tinta; o ::backdrop não herda variáveis em todo navegador). */
+.vt-det::backdrop {
+  background: rgb(11 21 28 / 0.55);
+  opacity: 1;
+  transition: opacity var(--medio) var(--curva-saida), overlay var(--medio) allow-discrete, display var(--medio) allow-discrete;
+}
+.vt-det[data-fechando]::backdrop { opacity: 0; }
+@starting-style {
+  .vt-det[open]::backdrop { opacity: 0; }
+}
+
+html:has(.vt-det[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+.vt-det-folha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--espaco-6);
+  min-height: min(560px, calc(100svh - 2 * var(--margem)));
+  max-height: inherit;
+  padding: var(--espaco-4);
+}
+
+.vt-det-alca { display: none; }
+
+.vt-det-imagem {
+  min-height: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--base-2);
+}
+.vt-det-foto { width: 100%; height: 100%; border-radius: 4px !important; }
+.vt-det-foto img { width: 100%; height: 100%; object-fit: cover; }
+
+.vt-det-info {
+  display: flex; flex-direction: column; gap: var(--espaco-3);
+  min-height: 0;
+  max-height: calc(min(640px, 100svh - 2 * var(--margem)) - 2 * var(--espaco-4));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--espaco-2) var(--espaco-2) var(--espaco-1) 0;
+}
+
+.vt-det-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--espaco-3); }
+.vt-det-nome { font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem); line-height: 0.95; padding-top: var(--espaco-2); }
+.vt-det-x {
+  flex: none;
+  display: inline-grid; place-items: center;
+  width: var(--alvo); height: var(--alvo);
+  border: 0; border-radius: 50%;
+  background: color-mix(in oklab, var(--tinta) 8%, transparent);
+  color: var(--tinta);
+  transition: background-color var(--rapido);
+}
+.vt-det-x:hover { background: color-mix(in oklab, var(--tinta) 14%, transparent); }
+
+.vt-det-preco { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--espaco-1) var(--espaco-3); }
+.vt-det-valor { font-size: 2.125rem; font-style: normal; }
+.vt-det-parcela { font-size: var(--t-pequeno); color: var(--apoio); }
+
+.vt-det-linha { font-size: var(--t-corpo); line-height: 1.5; max-width: 60ch; }
+
+.vt-det-specs {
+  margin: 0; padding-left: 1.1em;
+  font-size: 0.90625rem; line-height: 1.6; color: var(--apoio);
+}
+
+.vt-det-tamanhos { margin: 0; padding: 0; border: 0; min-width: 0; }
+.vt-det-tamanhos legend { padding: 0; margin-bottom: var(--espaco-2); font-size: var(--t-pequeno); font-weight: 600; }
+.vt-det-opcoes { display: grid; gap: 6px; }
+.vt-det-opcao {
+  min-width: 0; min-height: var(--alvo); padding: 0 var(--espaco-1);
+  border: 0; border-radius: var(--raio-capsula);
+  background: transparent; color: var(--tinta);
+  box-shadow: inset 0 0 0 2px var(--tinta);
+  font-size: 0.9375rem; font-weight: 700; white-space: nowrap;
+  transition: background-color var(--rapido), color var(--rapido), transform var(--rapido) var(--curva-saida);
+}
+.vt-det-opcao:hover { background: color-mix(in oklab, var(--giz) 70%, transparent); }
+.vt-det-opcao:active { transform: scale(0.97); }
+.vt-det-opcao[aria-pressed="true"] { background: var(--tinta); color: var(--giz); }
+.vt-det-opcao[data-esgotado] {
+  color: var(--apagado);
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--apagado) 60%, transparent);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.vt-det-opcao[data-esgotado]:hover { background: transparent; }
+
+.vt-det-unico { font-size: 0.9375rem; font-weight: 700; }
+.vt-det-unico span { font-weight: 600; color: var(--apoio); }
+
+.vt-det-aviso { min-height: 1.4em; font-size: 0.90625rem; font-weight: 700; color: var(--critico); }
+.vt-det-aviso:empty { min-height: 0; }
+
+.vt-det-acoes { margin-top: auto; display: flex; flex-direction: column; gap: var(--espaco-1); padding-top: var(--espaco-2); }
+.vt-det-adicionar {
+  width: 100%; min-height: 56px;
+  font-family: var(--fonte-display); font-weight: 800; font-style: italic;
+  text-transform: uppercase; font-size: 1.3125rem; letter-spacing: 0.02em; line-height: 1;
+}
+.vt-det-voltar {
+  min-height: var(--alvo);
+  border: 0; background: transparent; color: var(--tinta);
+  font-size: 0.9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* Celular: folha de baixo, até 92% da altura, com alça para arrastar. */
+@media (max-width: 759px) {
+  .vt-det {
+    width: 100%;
+    max-height: 92svh;
+    margin: auto 0 0;
+    border-radius: var(--raio-g) var(--raio-g) 0 0;
+  }
+  .vt-det[data-fechando] { opacity: 1; transform: translateY(100%); }
+  @starting-style {
+    .vt-det[open] { opacity: 1; transform: translateY(100%); }
+  }
+  .vt-det-folha {
+    display: flex; flex-direction: column; gap: var(--espaco-4);
+    min-height: 0;
+    max-height: 92svh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 var(--espaco-4) calc(var(--espaco-6) + env(safe-area-inset-bottom));
+  }
+  .vt-det-alca {
+    display: grid; place-items: center;
+    flex: none;
+    height: 28px; margin: 0 calc(-1 * var(--espaco-4));
+    touch-action: none; cursor: grab;
+  }
+  .vt-det-alca span { width: 40px; height: 5px; border-radius: 3px; background: color-mix(in oklab, var(--tinta) 30%, transparent); }
+  .vt-det-imagem { flex: none; height: min(34svh, 280px); touch-action: none; }
+  .vt-det-info { max-height: none; overflow: visible; padding: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-det, .vt-det::backdrop { transition-duration: var(--rapido); }
+  .vt-det[data-fechando] { transform: none; }
+  @starting-style {
+    .vt-det[open] { transform: none; }
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 759px) {
+  .vt-det[data-fechando] { opacity: 0; transform: none; }
+  @starting-style {
+    .vt-det[open] { opacity: 0; transform: none; }
+  }
+}

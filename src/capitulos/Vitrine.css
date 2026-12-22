@@ -1,0 +1,88 @@
+.vt {
+  min-height: 100svh;
+  padding-block: var(--espaco-16) var(--espaco-24);
+  background: var(--base-2);
+  color: var(--tinta);
+}
+
+.vt-miolo { display: flex; flex-direction: column; gap: var(--espaco-8); }
+
+.vt-topo {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  flex-wrap: wrap; gap: var(--espaco-4) var(--espaco-6);
+}
+.vt-titulos { display: flex; flex-direction: column; gap: var(--espaco-3); max-width: 40rem; }
+.vt-titulo-linha { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--espaco-2) var(--espaco-4); }
+.vt-titulo {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-size: var(--t-display-2);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+.vt-contagem { font-size: 1.125rem; font-weight: 600; color: var(--apoio); }
+.vt-lead { font-size: 1.0625rem; line-height: 1.55; color: var(--apoio); max-width: 52ch; }
+
+.vt-empilhar {
+  display: inline-flex; align-items: center; gap: var(--espaco-2);
+  min-height: var(--alvo); padding: 0 var(--espaco-1);
+  border: 0; background: transparent; color: var(--tinta);
+  font-size: 0.9375rem; font-weight: 600;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* A barra gruda sob o cabeçalho dentro do capítulo. */
+.vt-barra-lugar { display: contents; }
+
+.vt-grade {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espaco-12) var(--espaco-6);
+}
+
+.vt-vazio {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--espaco-4);
+  padding-block: var(--espaco-16);
+}
+.vt-vazio-texto { font-size: clamp(2.25rem, 1.8rem + 1.6vw, 2.75rem); }
+
+/* Bowl do celular: imagem curta no alto (provisória, em CSS, até o render chegar). */
+.vt-bowl-cel { display: none; }
+
+@media (max-width: 1099px) {
+  .vt-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 759px) {
+  .vt { padding-block: var(--espaco-12) var(--espaco-16); }
+  .vt-miolo { gap: var(--espaco-4); }
+  .vt-empilhar { display: none; }
+  .vt-lead { font-size: 1rem; }
+  .vt-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-8) var(--espaco-3); }
+
+  .vt-bowl-cel {
+    display: block; position: relative;
+    height: 120px; border-radius: 4px; overflow: hidden;
+    background: radial-gradient(120% 140% at 50% 0%, var(--base) 0%, var(--base-funda) 100%);
+  }
+  .vt-bowl-cel-borda {
+    position: absolute; left: -10%; right: -10%; bottom: -70px; height: 150px;
+    border-radius: 50%;
+    background: var(--base-funda);
+    box-shadow: inset 0 10px 0 var(--giz);
+  }
+  .vt-bowl-cel-pecas {
+    position: absolute; inset: auto 0 18px; display: flex; justify-content: center; align-items: flex-end; gap: 8px;
+  }
+  .vt-bowl-cel-pecas span {
+    width: 34px; height: 44px; border-radius: 6px;
+    box-shadow: 0 6px 14px -6px rgb(1 35 47 / 0.5);
+  }
+  .vt-bowl-cel-pecas span:nth-child(odd) { height: 52px; }
+}
+
+/* Sem pilha com movimento reduzido: o botão de refazer não tem o que refazer. */
+@media (prefers-reduced-motion: reduce) {
+  .vt-empilhar { display: none; }
+}

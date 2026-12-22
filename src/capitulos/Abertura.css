@@ -1,0 +1,49 @@
+.abe {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  padding: var(--margem);
+  background: var(--base);
+  color: var(--tinta);
+  opacity: 1;
+  transition: opacity 440ms var(--curva-saida);
+}
+.abe--saindo { opacity: 0; pointer-events: none; }
+
+.abe-centro { display: flex; flex-direction: column; align-items: center; gap: var(--espaco-6); width: min(480px, 70vw); }
+.abe-logo { width: 100%; }
+.abe-linha {
+  font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.05rem);
+  font-weight: 600;
+  color: var(--apoio);
+  text-align: center;
+  opacity: 0;
+  translate: 0 6px;
+  animation: abe-linha 500ms var(--curva-saida) 1.55s forwards;
+}
+@keyframes abe-linha { to { opacity: 1; translate: 0 0; } }
+
+.abe-pular {
+  position: absolute;
+  right: var(--margem);
+  bottom: calc(var(--margem) + env(safe-area-inset-bottom));
+  min-height: var(--alvo);
+  padding: 0 var(--espaco-6);
+  border: 0;
+  border-radius: var(--raio-capsula);
+  background: transparent;
+  color: var(--tinta);
+  box-shadow: inset 0 0 0 2px var(--tinta);
+  font-weight: 700;
+}
+.abe-pular:hover { background: color-mix(in oklab, var(--tinta) 8%, transparent); }
+
+@media (max-width: 759px) {
+  .abe-centro { width: 70vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .abe { transition-duration: 150ms; }
+  .abe-linha { animation: none; opacity: 1; translate: none; }
+}
