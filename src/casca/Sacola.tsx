@@ -21,12 +21,14 @@ function Miniatura({ itemId }: { itemId: string }) {
     return <span className="sac-miniatura sac-miniatura--vazia" aria-hidden="true" />;
   }
   return (
-    <span className="sac-miniatura-moldura" aria-hidden="true">
+    <span className="sac-miniatura-moldura">
       <ImagemPeca
         id={itemId}
         tamanhos="64px"
+        decorativa
+        compacta
         className="sac-miniatura"
-        style={{ aspectRatio: "1 / 1", width: 64, height: 64, borderRadius: "var(--raio-p)" }}
+        style={{ aspectRatio: "1 / 1", width: 64, height: 64 }}
       />
     </span>
   );

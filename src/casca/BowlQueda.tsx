@@ -143,6 +143,9 @@ export function BowlQueda({ pecas, reduzido }: Props) {
   const els = useRef<(SVGGElement | null)[]>([]);
   const situacao = useRef<("fora" | "caindo" | "assentada")[]>([]);
   const entrou = useRef(false);
+  // O gatilho de rolagem é criado uma vez; a lista de peças chega depois (quando o Bowl se aproxima).
+  const pecasAtuais = useRef(pecas);
+  pecasAtuais.current = pecas;
 
   const cair = (el: SVGGElement, i: number, id: string, atraso: number) => {
     const alvo = pose(i, id);
@@ -196,8 +199,9 @@ export function BowlQueda({ pecas, reduzido }: Props) {
       onEnter: () => {
         entrou.current = true;
         let k = 0;
+        const atuais = pecasAtuais.current;
         lista.forEach((el, i) => {
-          if (el && pecas[i] && situacao.current[i] === "fora") cair(el, i, pecas[i], 0.1 + k++ * 0.16);
+          if (el && atuais[i] && situacao.current[i] === "fora") cair(el, i, atuais[i], 0.1 + k++ * 0.16);
         });
       },
     });

@@ -23,6 +23,7 @@ interface ValorSacola {
   /** Mensagem para a região viva (leitor de tela) e para o aviso visual "adicionado". */
   aviso: string;
   avisar: (texto: string) => void;
+  limparAviso: () => void;
 }
 
 const Contexto = createContext<ValorSacola | null>(null);
@@ -47,9 +48,11 @@ export function ProvedorSacola({ children }: { children: ReactNode }) {
     requestAnimationFrame(() => setAviso(texto));
   }, []);
 
+  const limparAviso = useCallback(() => setAviso(""), []);
+
   const valor = useMemo<ValorSacola>(
-    () => ({ estado, enviar, total: totalCentavos(estado), quantidade: quantidadeTotal(estado), aberta, abrir, fechar, aviso, avisar }),
-    [estado, aberta, abrir, fechar, aviso, avisar],
+    () => ({ estado, enviar, total: totalCentavos(estado), quantidade: quantidadeTotal(estado), aberta, abrir, fechar, aviso, avisar, limparAviso }),
+    [estado, aberta, abrir, fechar, aviso, avisar, limparAviso],
   );
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
 }

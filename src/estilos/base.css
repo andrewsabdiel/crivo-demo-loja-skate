@@ -61,5 +61,4 @@ h1, h2, h3 { text-wrap: balance; }
 /* Movimento reduzido: só nesta demo, sem matar os fades curtos. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .anima-se-pode { animation: none !important; transition-duration: var(--rapido) !important; }
 }

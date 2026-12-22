@@ -16,7 +16,7 @@ export interface Etapa {
 export const ETAPAS: Etapa[] = [
   { id: "shape", titulo: "Shape", linha: "Sete lâminas de maple prensadas, com a estampa em serigrafia por baixo.", quadro: 1 },
   { id: "lixa", titulo: "Lixa", linha: "Colada e recortada rente à borda. É ela que segura o pé no flip.", quadro: 46 },
-  { id: "trucks", titulo: "Trucks", linha: "Oito parafusos de base prendem os dois trucks. 139 mm para um shape de 8.0\".", quadro: 106 },
+  { id: "trucks", titulo: "Trucks", linha: "Oito parafusos de base prendem os dois trucks. 139\u00a0mm para um shape de 8.0\".", quadro: 106 },
   { id: "rodas", titulo: "Rodas", linha: "52 mm e dureza 101A: rápidas no liso, firmes no corrimão.", quadro: 151 },
   { id: "rolamentos", titulo: "Rolamentos", linha: "Dois rolamentos 608 entram em cada roda, e só então a roda vai para o eixo, com arruela e porca.", quadro: 196 },
   { id: "pronto", titulo: "Pronto para andar", linha: "Montado e apertado na loja, sem custo a mais.", quadro: 256 },

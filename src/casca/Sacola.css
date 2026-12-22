@@ -38,7 +38,6 @@
 .sac-miniatura-moldura { flex: none; width: 64px; height: 64px; border-radius: var(--raio-p); overflow: hidden; }
 .sac-miniatura { width: 64px; height: 64px; border-radius: var(--raio-p); }
 .sac-miniatura img { width: 100%; height: 100%; object-fit: cover; }
-.sac-miniatura .display { font-size: 0.95rem !important; padding: 0 0.2em !important; }
 .sac-miniatura--vazia { flex: none; display: block; background: var(--base-funda); }
 .sac-linha-corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--espaco-1); }
 .sac-linha-topo { display: flex; justify-content: space-between; align-items: baseline; gap: var(--espaco-3); }

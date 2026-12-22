@@ -52,7 +52,8 @@
   --margem: clamp(1rem, 0.4rem + 2.6vw, 3rem);
   --largura-max: 1440px;
   --alvo: 44px;
-  --cabecalho: 64px;
+  --cabecalho: 72px;        /* 56 px + corrimão fino de 18 px abaixo de 1024 px (media abaixo) */
+  --raio-ladrilho: 4px;
 
   /* vidro (cápsulas e barras): desfoque real, sem filete reto */
   --vidro-fundo: color-mix(in oklab, var(--giz) 55%, transparent);
@@ -65,4 +66,8 @@
   --rapido: 150ms;
   --medio: 280ms;
   --lento: 600ms;
+}
+
+@media (max-width: 1023px) {
+  :root { --cabecalho: 74px; }
 }

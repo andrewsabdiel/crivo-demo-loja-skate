@@ -6,6 +6,7 @@ import "@fontsource/sofia-sans-extra-condensed/800.css";
 import "@fontsource-variable/schibsted-grotesk/index.css";
 import "./estilos/tokens.css";
 import "./estilos/base.css";
+import "./rolagem.ts";
 import { App } from "./App.tsx";
 
 createRoot(document.getElementById("raiz")!).render(

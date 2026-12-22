@@ -17,4 +17,10 @@ export const corDaPeca: Partial<Record<string, CorPeca>> = {
   "shape-tre-flip": "uva",
   "rodas-manual": "ceu",
   "rodas-powerslide": "fucsia",
+  "parafina-boardslide": "limao",
+  "tenis-no-comply": "turquesa",
+  "tenis-boneless": "uva",
+  "bone-nollie": "fucsia",
+  "camiseta-slappy": "ceu",
+  "moletom-drop-in": "grama",
 };

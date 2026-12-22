@@ -10,7 +10,8 @@ export const FOTOS: Partial<Record<string, FontesFoto>> = {};
 
 const ROTULO: Record<string, string> = { shape: "shape", truck: "truck", roda: "rodas", peca: "peça", tenis: "tênis", roupa: "roupa" };
 
-export function ImagemPeca({ id, tamanhos = "(min-width: 900px) 25vw, 50vw", className, style }: { id: string; tamanhos?: string; className?: string; style?: CSSProperties }) {
+/** decorativa: sem nome para leitor de tela (quando o nome já está ao lado). compacta: miniatura (sacola, 64 px). */
+export function ImagemPeca({ id, tamanhos = "(min-width: 900px) 25vw, 50vw", className, style, decorativa = false, compacta = false }: { id: string; tamanhos?: string; className?: string; style?: CSSProperties; decorativa?: boolean; compacta?: boolean }) {
   const i = buscar(id);
   const foto = FOTOS[id];
   const cor = corDaPeca[id];
@@ -19,27 +20,28 @@ export function ImagemPeca({ id, tamanhos = "(min-width: 900px) 25vw, 50vw", cla
     return (
       <picture className={className} style={{ aspectRatio: foto.proporcao, ...style }}>
         <source type="image/avif" srcSet={srcset("avif")} sizes={tamanhos} />
-        <img src={foto.webp.replace("{w}", String(foto.larguras[0]))} srcSet={srcset("webp")} sizes={tamanhos} alt={i.nome} loading="lazy" decoding="async" />
+        <img src={foto.webp.replace("{w}", String(foto.larguras[0]))} srcSet={srcset("webp")} sizes={tamanhos} alt={decorativa ? "" : i.nome} loading="lazy" decoding="async" />
       </picture>
     );
   }
   return (
     <div
       className={className}
-      role="img"
-      aria-label={i.nome}
+      role={decorativa ? undefined : "img"}
+      aria-label={decorativa ? undefined : i.nome}
+      aria-hidden={decorativa || undefined}
       data-provisorio=""
       style={{
         aspectRatio: "4 / 5",
         display: "grid",
         placeItems: "center",
-        borderRadius: "var(--raio-m)",
+        borderRadius: "var(--raio-ladrilho)",
         background: cor ? `color-mix(in oklab, var(--peca-${cor}) 70%, var(--base))` : "var(--base-funda)",
         color: "var(--tinta)",
         ...style,
       }}
     >
-      <span className="display" style={{ fontSize: "clamp(1.25rem, 4vw, 2.25rem)", textAlign: "center", padding: "0 0.5em" }} aria-hidden="true">
+      <span className="display" style={{ fontSize: compacta ? "0.8125rem" : "clamp(1.25rem, 4vw, 2.25rem)", textAlign: "center", padding: "0 0.5em" }} aria-hidden="true">
         {ROTULO[i.tipo] ?? i.tipo}
       </span>
     </div>
