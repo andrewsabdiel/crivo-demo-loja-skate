@@ -1,0 +1,57 @@
+.vt-menu { position: relative; min-width: 0; }
+
+.vt-menu-botao {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: space-between; gap: var(--espaco-2);
+  width: 100%; min-height: var(--alvo); padding: 0 var(--espaco-4);
+  border: 0; border-radius: var(--raio-capsula);
+  background: transparent; color: var(--tinta);
+  box-shadow: inset 0 0 0 2px var(--tinta);
+  font-size: 0.9375rem; font-weight: 700; white-space: nowrap;
+  transition: background-color var(--rapido), color var(--rapido);
+}
+.vt-menu-botao[data-ativo] { background: var(--tinta); color: var(--giz); }
+.vt-menu-rotulo { overflow: hidden; text-overflow: ellipsis; }
+.vt-menu-seta { flex: none; transition: transform var(--medio) var(--curva-saida); }
+.vt-menu-botao[aria-expanded="true"] .vt-menu-seta { transform: rotate(180deg); }
+
+.vt-menu-painel {
+  position: absolute; top: calc(100% + var(--espaco-2)); z-index: 30;
+  display: flex; flex-direction: column;
+  min-width: 15rem; padding: 6px;
+  border-radius: var(--raio-g);
+  background: var(--giz);
+  box-shadow: 0 14px 40px rgb(1 35 47 / 0.22);
+  animation: vt-menu-entra var(--medio) var(--curva-saida);
+}
+.vt-menu-painel[hidden] { display: none; }
+.vt-menu-painel[data-alinhar="fim"] { right: 0; }
+.vt-menu-painel[data-alinhar="inicio"] { left: 0; }
+
+.vt-menu-opcao {
+  display: flex; align-items: center; gap: var(--espaco-2);
+  min-height: var(--alvo); padding: 0 var(--espaco-3);
+  border: 0; border-radius: 14px;
+  background: transparent; color: var(--tinta);
+  font-size: 0.9375rem; font-weight: 600; text-align: left;
+}
+.vt-menu-opcao:hover { background: color-mix(in oklab, var(--base) 55%, transparent); }
+.vt-menu-opcao[aria-pressed="true"] { font-weight: 800; }
+.vt-menu-marca { flex: none; display: inline-flex; width: 18px; }
+.vt-menu-texto { flex: 1; }
+.vt-menu-extra { color: var(--apagado); font-weight: 600; }
+
+@media (max-width: 379px) {
+  .vt-menu-prefixo {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+
+@keyframes vt-menu-entra {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vt-menu-painel { animation-name: vt-menu-aparece; animation-duration: var(--rapido); }
+  @keyframes vt-menu-aparece { from { opacity: 0; } }
+}

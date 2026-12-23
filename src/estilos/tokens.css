@@ -1,0 +1,73 @@
+/* Lasca: paleta P1 "Bowl de piscina" (escopo §7, paleta/paletas.json) e par de fontes A (§8). */
+:root {
+  --base: #a9ebf5;          /* azul-piscina desbotado: fundo dos capítulos claros */
+  --base-2: #91e0ee;        /* piscina funda: Vitrine */
+  --base-funda: #7fd3e3;
+  --noite: #01232f;         /* piscina à noite: Drop e rodapé Bowl */
+  --tinta: #0b151c;         /* texto, botão principal, foco */
+  --apoio: #283b45;
+  --apagado: #3f535d;
+  --giz: #ecf8f9;           /* texto sobre o escuro */
+  --giz-apoio: #b9cfd5;
+  --giz-apagado: #8ea6af;
+  --acento: #6c38d2;        /* uva da interface: contador da sacola, skate do corrimão */
+  --acento-escuro: #ad98ff;
+  --fita: #fce84a;
+  --critico: #ac1b18;       /* só erro e "esgotado" */
+  --critico-escuro: #f98f82;
+
+  /* cor de cada peça */
+  --peca-limao: #fce84a;
+  --peca-grama: #51d75e;
+  --peca-turquesa: #11c2ca;
+  --peca-ceu: #37b2e8;
+  --peca-uva: #7a49e4;
+  --peca-fucsia: #d33ddb;
+
+  --fonte-display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --fonte-texto: "Schibsted Grotesk Variable", "Schibsted Grotesk", system-ui, sans-serif;
+
+  /* escala tipográfica fluida (display em caixa alta condensada) */
+  --t-display-1: clamp(4rem, 2.4rem + 7vw, 10rem);
+  --t-display-2: clamp(2.75rem, 1.9rem + 3.6vw, 5.5rem);
+  --t-titulo: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --t-corpo: 1rem;
+  --t-pequeno: 0.875rem;
+
+  --espaco-1: 0.25rem;
+  --espaco-2: 0.5rem;
+  --espaco-3: 0.75rem;
+  --espaco-4: 1rem;
+  --espaco-6: 1.5rem;
+  --espaco-8: 2rem;
+  --espaco-12: 3rem;
+  --espaco-16: 4rem;
+  --espaco-24: 6rem;
+
+  --raio-p: 10px;
+  --raio-m: 16px;
+  --raio-g: 20px;
+  --raio-capsula: 999px;
+
+  --margem: clamp(1rem, 0.4rem + 2.6vw, 3rem);
+  --largura-max: 1440px;
+  --alvo: 44px;
+  --cabecalho: 72px;        /* 56 px + corrimão fino de 18 px abaixo de 1024 px (media abaixo) */
+  --raio-ladrilho: 4px;
+
+  /* vidro (cápsulas e barras): desfoque real, sem filete reto */
+  --vidro-fundo: color-mix(in oklab, var(--giz) 55%, transparent);
+  --vidro-fundo-escuro: color-mix(in oklab, var(--noite) 55%, transparent);
+  --vidro-desfoque: blur(18px) saturate(1.4);
+  --vidro-brilho: inset 0 1px 0 color-mix(in oklab, white 55%, transparent);
+
+  --curva-saida: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-mola: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --rapido: 150ms;
+  --medio: 280ms;
+  --lento: 600ms;
+}
+
+@media (max-width: 1023px) {
+  :root { --cabecalho: 74px; }
+}

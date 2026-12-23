@@ -1,0 +1,34 @@
+/* Quadro da imagem da etapa: proporção fixa (sem pulo de layout), fundo um tom mais fundo da base. */
+.monte-etapa {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--raio-g);
+  overflow: hidden;
+  background: radial-gradient(closest-side in oklab, color-mix(in oklab, var(--giz) 45%, transparent), transparent) center / 90% 90% no-repeat,
+    color-mix(in oklab, var(--base-funda) 55%, var(--base));
+}
+/* Celular: a imagem 4:5 entra num quadro quadrado (corte só no vazio de cima e de baixo), para as opções aparecerem logo. */
+@media (max-width: 759px) {
+  .monte-etapa { aspect-ratio: 1 / 1; }
+}
+.monte-etapa-foto,
+.monte-etapa-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.monte-etapa-foto img { user-select: none; -webkit-user-drag: none; }
+/* Arquivo ainda não gerado: nada de ícone de imagem quebrada. */
+.monte-etapa-foto[data-falhou] img { visibility: hidden; }
+.monte-etapa-foto[data-entrando] { animation: monte-etapa-entra var(--lento) var(--curva-saida) both; }
+@keyframes monte-etapa-entra {
+  from { opacity: 0; scale: 1.02; }
+  to { opacity: 1; scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .monte-etapa-foto[data-entrando] { animation: monte-etapa-fade var(--rapido) linear both; }
+  @keyframes monte-etapa-fade { from { opacity: 0; } to { opacity: 1; } }
+}

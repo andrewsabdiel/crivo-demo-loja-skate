@@ -1,0 +1,64 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: var(--cabecalho); }
+body {
+  margin: 0;
+  background: var(--base);
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  font-size: var(--t-corpo);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img, picture, video, svg { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+
+.display {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+.numeros { font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 6px; }
+.no-escuro :focus-visible { outline-color: var(--giz); }
+
+.so-leitor {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.vidro {
+  background: var(--vidro-fundo);
+  -webkit-backdrop-filter: var(--vidro-desfoque);
+  backdrop-filter: var(--vidro-desfoque);
+  box-shadow: var(--vidro-brilho), 0 10px 30px -12px rgb(1 35 47 / 0.35);
+  border-radius: var(--raio-capsula);
+}
+.no-escuro .vidro { background: var(--vidro-fundo-escuro); }
+
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--espaco-2);
+  min-height: var(--alvo); padding: 0 var(--espaco-6);
+  border: 0; border-radius: var(--raio-capsula);
+  background: var(--tinta); color: var(--giz);
+  font-weight: 700; text-decoration: none;
+  transition: transform var(--rapido) var(--curva-saida), background-color var(--rapido);
+}
+.botao:active { transform: scale(0.97); }
+.botao[disabled] { opacity: 0.45; cursor: not-allowed; }
+.botao--giz { background: var(--giz); color: var(--tinta); }
+.botao--contorno { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+
+.capitulo { position: relative; padding-inline: var(--margem); }
+.miolo { max-width: var(--largura-max); margin-inline: auto; }
+
+/* Movimento reduzido: só nesta demo, sem matar os fades curtos. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

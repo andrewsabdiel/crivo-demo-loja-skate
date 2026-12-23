@@ -1,0 +1,25 @@
+/* Contador do total: cada casa é uma fita de 0 a 9 que desliza na vertical. */
+.monte-rola {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+.monte-rola-visivel { display: inline-flex; align-items: flex-start; }
+.monte-rola-sinal,
+.monte-rola-casa,
+.monte-rola-fita > span {
+  display: block;
+  height: 1.1em;
+  line-height: 1.1;
+}
+.monte-rola-casa { overflow: hidden; }
+.monte-rola-fita {
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--lento) var(--curva-saida);
+}
+@media (prefers-reduced-motion: reduce) {
+  .monte-rola-fita { transition: none; }
+}

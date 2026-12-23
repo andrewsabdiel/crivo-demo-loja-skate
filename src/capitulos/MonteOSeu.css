@@ -1,0 +1,241 @@
+/* "Monte o seu": fundo base, passos à esquerda, imagem da etapa no meio, "Sua montagem" à direita (escopo §9). */
+.monte {
+  background: var(--base);
+  color: var(--tinta);
+  min-height: 100svh;
+  padding-top: calc(var(--cabecalho) + var(--espaco-8));
+  padding-bottom: var(--espaco-16);
+}
+.monte-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--espaco-6);
+}
+
+/* ---------- cabeça ---------- */
+.monte-cabeca { display: flex; flex-direction: column; gap: var(--espaco-3); min-width: 0; }
+.monte-titulo {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 1.8rem + 2.4vw, 4rem);
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+}
+.monte-titulo:focus { outline: none; }
+.monte-titulo:focus-visible { outline: 3px solid var(--tinta); }
+.monte-passo-txt {
+  font-size: var(--t-pequeno);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--apoio);
+  scroll-margin-top: calc(var(--cabecalho) + var(--espaco-4));
+}
+.monte-passo-txt:focus { outline: none; }
+.monte-passo-txt:focus-visible { outline: 3px solid var(--tinta); }
+
+/* ---------- imagem da etapa ---------- */
+.monte-visual { display: flex; flex-direction: column; gap: var(--espaco-3); min-width: 0; }
+.monte-legenda { max-width: 52ch; font-size: 0.9375rem; line-height: 1.5; color: var(--apoio); }
+.monte-legenda strong { color: var(--tinta); font-weight: 700; }
+
+/* ---------- passos ---------- */
+.monte-escolha { display: flex; flex-direction: column; gap: var(--espaco-6); min-width: 0; }
+.monte-passos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+}
+.monte-passo {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-height: 52px;
+  padding: 6px 14px 6px 8px;
+  border: 0;
+  border-radius: var(--raio-capsula);
+  background: transparent;
+  color: var(--tinta);
+  text-align: left;
+  transition: background-color var(--medio) var(--curva-saida), color var(--medio);
+}
+.monte-passo:hover { background: color-mix(in oklab, var(--tinta) 6%, transparent); }
+.monte-passo[data-atual] { background: var(--tinta); color: var(--giz); }
+.monte-passo-marca {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px currentColor;
+}
+.monte-passo[data-pronto] .monte-passo-marca { background: var(--tinta); color: var(--giz); box-shadow: none; }
+.monte-passo[data-atual] .monte-passo-marca { background: var(--giz); }
+.monte-passo-texto { display: flex; flex-direction: column; min-width: 0; }
+.monte-passo-texto strong { font-size: 1rem; }
+.monte-passo-escolha { font-size: 0.8125rem; opacity: 0.85; }
+.monte-passo-escolha:empty { display: none; }
+.monte-opcoes-area { animation: monte-opcoes-entra var(--medio) var(--curva-saida) both; }
+@keyframes monte-opcoes-entra {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* ---------- Sua montagem ---------- */
+.monte-resumo { display: flex; flex-direction: column; gap: var(--espaco-3); min-width: 0; }
+.monte-resumo-titulo { font-size: 1.875rem; }
+.monte-linhas { list-style: none; margin: 0; padding: 0; }
+.monte-linha {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  padding: 9px 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--tinta) 14%, transparent);
+  font-size: 0.9375rem;
+  color: var(--apagado);
+}
+.monte-linha[data-escolhido] { color: var(--tinta); font-weight: 700; }
+.monte-linha-preco { white-space: nowrap; }
+.monte-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-1);
+}
+.monte-total-rotulo { font-weight: 700; }
+.monte-total-valor { font-size: clamp(2.25rem, 1.9rem + 1vw, 2.75rem); }
+.monte-parcelas { margin-top: calc(var(--espaco-2) * -1); text-align: right; font-size: var(--t-pequeno); color: var(--apoio); }
+.monte-incluso { font-size: var(--t-pequeno); color: var(--apoio); }
+.monte-acoes { display: flex; flex-direction: column; align-items: stretch; gap: var(--espaco-1); margin-top: var(--espaco-2); }
+.monte-botao-compra {
+  min-height: 56px;
+  padding-inline: var(--espaco-4);
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 1.1875rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.monte-link {
+  align-self: center;
+  min-height: var(--alvo);
+  padding: 0 var(--espaco-3);
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.monte-feito { display: flex; flex-direction: column; gap: var(--espaco-3); margin-top: var(--espaco-2); }
+.monte-feito-texto { display: flex; gap: var(--espaco-2); align-items: flex-start; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; }
+.monte-feito-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+.monte-feito-acoes .botao { padding-inline: var(--espaco-4); }
+
+/* ---------- barra do celular ---------- */
+.monte-barra { display: none; }
+
+/* Celular: imagem no alto, "Passo 3 de 5 · Trucks", passos em cápsulas, opções; barra de vidro fixa com total e próximo passo. */
+@media (max-width: 759px) {
+  .monte { padding-bottom: 0; }
+  .monte-grade { row-gap: var(--espaco-4); }
+  /* imagem logo abaixo do título; o "Passo 3 de 5 · Trucks" vem depois dela, junto das opções */
+  .monte-cabeca { display: contents; }
+  .monte-titulo { order: 0; font-size: 2.5rem; }
+  .monte-visual { order: 1; }
+  .monte-passo-txt { order: 2; }
+  .monte-escolha { order: 3; }
+  .monte-resumo { order: 4; }
+  .monte-passos {
+    flex-direction: row;
+    gap: 6px;
+    margin-inline: calc(var(--margem) * -1);
+    padding: 2px var(--margem) 4px;
+    padding-inline-end: calc(var(--margem) + 32px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* esmaece a ponta direita: sinal de que a fileira continua de lado */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
+  .monte-passos li { flex: none; }
+  .monte-passo {
+    min-height: var(--alvo);
+    padding: 0 14px;
+    box-shadow: inset 0 0 0 2px var(--tinta);
+    white-space: nowrap;
+  }
+  .monte-passo-marca,
+  .monte-passo-escolha { display: none; }
+  .monte-passo-texto strong { font-size: var(--t-pequeno); }
+  .monte-so-largo { display: none; }
+  .monte-barra {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin-inline: calc(var(--margem) * -1);
+    margin-top: var(--espaco-6);
+    padding: var(--espaco-3) var(--espaco-3) calc(var(--espaco-4) + env(safe-area-inset-bottom));
+  }
+  .monte-barra-vidro {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+    padding: var(--espaco-2) var(--espaco-2) var(--espaco-2) var(--espaco-4);
+    border-radius: var(--raio-capsula);
+    background: color-mix(in oklab, var(--base) 74%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, white 55%, transparent), 0 10px 30px -12px rgb(1 35 47 / 0.3);
+  }
+  .monte-barra-total { display: flex; flex-direction: column; min-width: 0; }
+  .monte-barra-total > span:first-child { font-size: 0.8125rem; color: var(--apoio); }
+  .monte-barra-valor { font-size: 1.75rem; }
+  .monte-barra .monte-botao-compra { margin-left: auto; font-size: 1.0625rem; }
+}
+@media (max-width: 759px) and (prefers-reduced-transparency: reduce) {
+  .monte-barra-vidro { background: var(--base); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Faixa média: imagem na largura toda; passos e resumo lado a lado. */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .monte-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-8); }
+  .monte-cabeca, .monte-visual { grid-column: 1 / -1; }
+}
+
+/* Faixa larga: passos nas colunas 1 a 4, imagem nas 5 a 9, "Sua montagem" nas 10 a 12. */
+@media (min-width: 1100px) {
+  .monte-grade {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: 24px;
+    row-gap: var(--espaco-4);
+    align-items: start;
+  }
+  .monte-cabeca { grid-column: 1 / span 4; grid-row: 1; }
+  .monte-escolha { grid-column: 1 / span 4; grid-row: 2; }
+  .monte-visual,
+  .monte-resumo {
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: calc(var(--cabecalho) + var(--espaco-6));
+    align-self: start;
+  }
+  .monte-visual { grid-column: 5 / span 5; padding-inline: var(--espaco-2); margin-top: var(--espaco-8); }
+  .monte-resumo { grid-column: 10 / span 3; margin-top: var(--espaco-12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monte-opcoes-area { animation: monte-so-fade var(--rapido) linear both; }
+  .monte-passo { transition-duration: var(--rapido); }
+  @keyframes monte-so-fade { from { opacity: 0; } to { opacity: 1; } }
+}
