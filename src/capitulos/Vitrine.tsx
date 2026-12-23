@@ -73,6 +73,7 @@ export function Vitrine() {
     linhaDoTempo.current?.kill();
     linhaDoTempo.current = null;
     const els = pecas();
+    if (els.length === 0) return; // estado vazio: nada a arrumar (e o GSAP reclama de lista vazia)
     gsap.killTweensOf([...els, ...textosDe(els)]);
     gsap.set(els, { clearProps: "transform,zIndex" });
     gsap.set(textosDe(els), { clearProps: "opacity" });

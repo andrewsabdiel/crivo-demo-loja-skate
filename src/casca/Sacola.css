@@ -59,8 +59,8 @@
   box-shadow: inset 0 0 0 2px var(--tinta);
   transition: transform var(--rapido) var(--curva-saida);
 }
-.sac-redondo:active:not([disabled]) { transform: scale(0.94); }
-.sac-redondo[disabled] { opacity: 0.35; cursor: not-allowed; }
+.sac-redondo:active:not([aria-disabled="true"]) { transform: scale(0.94); }
+.sac-redondo[aria-disabled="true"] { opacity: 0.35; cursor: not-allowed; }
 .sac-qtd { min-width: 1.75rem; text-align: center; font-weight: 700; }
 .sac-link {
   min-height: var(--alvo);

@@ -6,16 +6,20 @@ import "./dialogo.css";
  * Liga um <dialog> modal ao estado "aberta": abre com showModal (foco preso pelo navegador),
  * fecha com animação curta (interrompível: reabrir no meio do caminho volta da posição atual),
  * Esc e clique no véu chamam fechar(), e o foco volta para quem abriu (ou para voltarFoco()).
+ * aoFecharAssumir: se devolver true, quem chamou já cuidou do foco (ex.: ir para um capítulo) e a volta não acontece.
  */
 export function useDialogoAnimado(
   ref: RefObject<HTMLDialogElement | null>,
   aberta: boolean,
   fechar: () => void,
   voltarFoco: () => HTMLElement | null,
+  aoFecharAssumir?: () => boolean,
 ): void {
   const origem = useRef<HTMLElement | null>(null);
   const fecharRef = useRef(fechar);
   const voltarRef = useRef(voltarFoco);
+  const assumirRef = useRef(aoFecharAssumir);
+  assumirRef.current = aoFecharAssumir;
   const abertaRef = useRef(aberta);
   fecharRef.current = fechar;
   voltarRef.current = voltarFoco;
@@ -52,8 +56,12 @@ export function useDialogoAnimado(
     const aoFechar = () => {
       d.classList.remove("dlg-saindo");
       if (abertaRef.current) fecharRef.current();
-      const alvo = origem.current && origem.current.isConnected ? origem.current : voltarRef.current();
+      const o = origem.current;
       origem.current = null;
+      if (assumirRef.current?.()) return;
+      // a origem só serve se ainda puder receber foco (um aviso que sumiu fica inerte)
+      const focavel = o && o.isConnected && !o.closest("[inert]") && o.getClientRects().length > 0;
+      const alvo = focavel ? o : voltarRef.current();
       alvo?.focus({ preventScroll: true });
     };
     const aoClicar = (e: MouseEvent) => {

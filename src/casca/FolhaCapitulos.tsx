@@ -16,7 +16,14 @@ interface Props {
 
 export function FolhaCapitulos({ aberta, fechar, ativo, reduzido }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
-  useDialogoAnimado(ref, aberta, fechar, () => document.getElementById("cab-capitulos"));
+  const pedido = useRef<string | null>(null);
+  // O capítulo escolhido só recebe a rolagem e o foco depois que a folha fecha: com ela aberta,
+  // o resto da página está inerte e o foco não pega.
+  useDialogoAnimado(ref, aberta, fechar, () => document.getElementById("cab-capitulos"), () => {
+    const id = pedido.current;
+    pedido.current = null;
+    return id ? irParaCapitulo(id, reduzido) : false;
+  });
 
   return (
     <dialog ref={ref} className="dlg dlg-baixo fol" aria-labelledby="fol-titulo">
@@ -38,9 +45,8 @@ export function FolhaCapitulos({ aberta, fechar, ativo, reduzido }: Props) {
                 aria-current={i === ativo ? "true" : undefined}
                 onClick={(e) => {
                   e.preventDefault();
+                  pedido.current = c.id;
                   fechar();
-                  // espera a folha começar a sair para rolar a página por baixo dela
-                  window.setTimeout(() => irParaCapitulo(c.id, reduzido), reduzido ? 0 : 120);
                 }}
               >
                 {c.rotulo}

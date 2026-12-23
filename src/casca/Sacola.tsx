@@ -69,8 +69,8 @@ function Linha({
               type="button"
               className="sac-redondo"
               aria-label={`Diminuir quantidade de ${linha.nome}`}
-              disabled={linha.quantidade <= 1}
-              onClick={() => aoMudar(linha.quantidade - 1)}
+              aria-disabled={linha.quantidade <= 1}
+              onClick={() => linha.quantidade > 1 && aoMudar(linha.quantidade - 1)}
             >
               <IconeMenos />
             </button>
@@ -82,8 +82,8 @@ function Linha({
               type="button"
               className="sac-redondo"
               aria-label={`Aumentar quantidade de ${linha.nome}`}
-              disabled={linha.quantidade >= QUANTIDADE_MAXIMA}
-              onClick={() => aoMudar(linha.quantidade + 1)}
+              aria-disabled={linha.quantidade >= QUANTIDADE_MAXIMA}
+              onClick={() => linha.quantidade < QUANTIDADE_MAXIMA && aoMudar(linha.quantidade + 1)}
             >
               <IconeMais />
             </button>

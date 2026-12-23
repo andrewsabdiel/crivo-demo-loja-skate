@@ -83,8 +83,10 @@ export function MonteOSeu() {
   const textoPasso = feito ? "Montagem pronta" : `Passo ${indice + 1} de ${PASSOS.length} · ${passo.titulo}`;
   const legendaEtapa =
     ETAPAS[etapa].id === "trucks"
-      ? `Oito parafusos de base prendem os dois trucks. ${m.truckMm} mm para um shape de ${formatarLargura(m.largura)}.`
-      : ETAPAS[etapa].linha;
+      ? `Oito parafusos de base prendem os dois trucks. ${m.truckMm}\u00a0mm para um shape de ${formatarLargura(m.largura)}.`
+      : ETAPAS[etapa].id === "rodas"
+        ? `${m.rodaTamanho.replace(/ (\d+A)$/, " e dureza $1")}: ${m.rodaTamanho.startsWith("54") ? "para pista, bowl e concreto áspero." : "rápidas no liso, firmes no corrimão."}`
+        : ETAPAS[etapa].linha;
 
   function mudar(novo: Montagem) {
     if (novo.largura !== m.largura || novo.truckMm !== m.truckMm) setManter(false);
@@ -134,13 +136,16 @@ export function MonteOSeu() {
     setRevendo(true);
     // O botão principal da lateral some no celular (lá ele fica na barra): o foco vai para o texto do passo.
     requestAnimationFrame(() => {
-      const botao = principalRef.current;
-      if (botao && botao.offsetParent !== null) botao.focus({ preventScroll: true });
-      else passoTxtRef.current?.focus();
+      // o foco vai para o texto do passo: o botão principal agora poria uma segunda montagem igual na sacola
+      passoTxtRef.current?.focus({ preventScroll: true });
     });
   }
 
-  const textoPrincipal = ultimo ? "Pôr a montagem na sacola" : `Próximo passo: ${PASSOS[indice + 1].titulo}`;
+  const textoPrincipal = ultimo
+    ? revendo
+      ? "Pôr outra igual na sacola"
+      : "Pôr a montagem na sacola"
+    : `Próximo passo: ${PASSOS[indice + 1].titulo}`;
   const confirmacao = `Montagem ${nomeCurtoShape(m.shapeId)} ${formatarLargura(m.largura)} adicionada à sacola.`;
 
   return (
@@ -230,7 +235,16 @@ export function MonteOSeu() {
                 {textoPrincipal}
               </button>
               {indice > 0 && (
-                <button type="button" className="monte-link" onClick={() => irPara(indice - 1)}>
+                <button
+                  type="button"
+                  className="monte-link"
+                  onClick={() => {
+                    const k = indice - 1;
+                    irPara(k);
+                    // no primeiro passo este botão some: o foco vai para o texto do passo, não para o começo da página
+                    if (k === 0) requestAnimationFrame(() => passoTxtRef.current?.focus({ preventScroll: true }));
+                  }}
+                >
                   Passo anterior
                 </button>
               )}
@@ -270,7 +284,7 @@ export function MonteOSeu() {
             </button>
           ) : (
             <button type="button" className="botao monte-botao-compra" onClick={avancar}>
-              {ultimo ? "Pôr na sacola" : "Próximo passo"}
+              {ultimo ? (revendo ? "Pôr outra igual" : "Pôr na sacola") : "Próximo passo"}
             </button>
           )}
         </div>

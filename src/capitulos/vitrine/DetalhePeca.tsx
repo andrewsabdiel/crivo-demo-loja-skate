@@ -3,7 +3,7 @@ import type { Item } from "../../dados/tipos.ts";
 import { ImagemPeca } from "../../casca/ImagemPeca.tsx";
 import { useSacola } from "../../casca/SacolaContexto.tsx";
 import { formatarReais } from "../../logica/dinheiro.ts";
-import { esgotado } from "../../logica/filtros.ts";
+import { esgotado, tamanhoInicial } from "../../logica/filtros.ts";
 import { parcelamento } from "../../logica/montador.ts";
 import { falaTamanho, legendaTamanhos, rotuloTamanho, textoAdicionado } from "./textos.ts";
 import "./DetalhePeca.css";
@@ -29,6 +29,12 @@ export function DetalhePeca({ item, origem, onFechar }: Props) {
   const [mostrado, setMostrado] = useState<Item | null>(item);
   const saida = useRef<number | undefined>(undefined);
   const arrasto = useRef<{ y: number; t: number; dy: number } | null>(null);
+  const { avisar } = useSacola();
+  // Aviso de "foi para a sacola" guardado até a folha fechar: com ela aberta a página está inerte
+  // e a região viva não é lida.
+  const avisoPendente = useRef<string | null>(null);
+  // Cada abertura começa do zero (sem o erro nem o tamanho da vez anterior).
+  const [abertura, setAbertura] = useState(0);
 
   // Guarda a última peça para a folha não esvaziar durante a saída.
   useEffect(() => {
@@ -43,6 +49,7 @@ export function DetalhePeca({ item, origem, onFechar }: Props) {
       d.removeAttribute("data-fechando");
       d.style.transform = "";
       d.showModal();
+      setAbertura((n) => n + 1);
     }
   }, [item]);
 
@@ -65,6 +72,10 @@ export function DetalhePeca({ item, origem, onFechar }: Props) {
       d.style.transform = "";
       onFechar();
       if (origem?.isConnected) origem.focus();
+      if (avisoPendente.current) {
+        avisar(avisoPendente.current);
+        avisoPendente.current = null;
+      }
     };
     const aoCancelar = (e: Event) => {
       e.preventDefault();
@@ -76,7 +87,7 @@ export function DetalhePeca({ item, origem, onFechar }: Props) {
       d.removeEventListener("close", aoFechar);
       d.removeEventListener("cancel", aoCancelar);
     };
-  }, [fechar, onFechar, origem]);
+  }, [fechar, onFechar, origem, avisar]);
 
   useEffect(() => () => window.clearTimeout(saida.current), []);
 
@@ -118,7 +129,17 @@ export function DetalhePeca({ item, origem, onFechar }: Props) {
         if (e.target === e.currentTarget) fechar();
       }}
     >
-      {mostrado && <Conteudo key={mostrado.id} item={mostrado} fechar={fechar} alca={alca} />}
+      {mostrado && (
+        <Conteudo
+          key={`${mostrado.id}-${abertura}`}
+          item={mostrado}
+          fechar={fechar}
+          alca={alca}
+          avisarDepois={(texto) => {
+            avisoPendente.current = texto;
+          }}
+        />
+      )}
     </dialog>
   );
 }
@@ -127,13 +148,14 @@ interface PropsConteudo {
   item: Item;
   fechar: () => void;
   alca: Record<string, (e: EventoPonteiro<HTMLElement>) => void>;
+  avisarDepois: (texto: string) => void;
 }
 
-function Conteudo({ item, fechar, alca }: PropsConteudo) {
-  const { enviar, avisar } = useSacola();
+function Conteudo({ item, fechar, alca, avisarDepois }: PropsConteudo) {
+  const { enviar } = useSacola();
   const tamanhos = item.tamanhos ?? [];
   const escolhe = tamanhos.length > 1;
-  const [tamanho, setTamanho] = useState<string | undefined>(escolhe ? undefined : tamanhos[0]);
+  const [tamanho, setTamanho] = useState<string | undefined>(escolhe ? tamanhoInicial(item) : tamanhos[0]);
   const [erro, setErro] = useState(false);
   const [tocouEsgotado, setTocouEsgotado] = useState<string | null>(null);
   const idAviso = useId();
@@ -159,7 +181,7 @@ function Conteudo({ item, fechar, alca }: PropsConteudo) {
       return;
     }
     enviar({ tipo: "adicionar", linha: { itemId: item.id, nome: item.nome, tamanho, precoCentavos: item.precoCentavos } });
-    avisar(textoAdicionado(item, tamanho));
+    avisarDepois(textoAdicionado(item, tamanho));
     fechar();
   }
 

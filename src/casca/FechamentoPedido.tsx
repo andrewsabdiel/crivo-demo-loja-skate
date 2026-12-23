@@ -24,7 +24,7 @@ export function mensagemDoPedido(linhas: LinhaSacola[], total: number, modo: Mod
     "Oi, Lasca. Quero fazer este pedido:",
     ...itens,
     `Total: ${formatarReais(total)}`,
-    modo === "loja" ? "Vou retirar na loja." : "Quero receber em casa. Qual fica o frete?",
+    modo === "loja" ? "Vou retirar na loja." : "Quero receber em casa. Quanto fica o frete?",
   ].join("\n");
 }
 

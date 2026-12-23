@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { corDaPeca, item as buscar } from "../dados/catalogo.ts";
+import { midia } from "../midia.ts";
 
 // Imagem de uma peça. PROVISÓRIO: enquanto as fotos realistas (Blender e Gemini) não existem,
 // mostra um ladrilho na cor da peça com o nome. Quem usa não precisa mudar nada quando as fotos chegarem:
@@ -16,11 +17,11 @@ export function ImagemPeca({ id, tamanhos = "(min-width: 900px) 25vw, 50vw", cla
   const foto = FOTOS[id];
   const cor = corDaPeca[id];
   if (foto) {
-    const srcset = (ext: string) => foto.larguras.map((w) => `${foto[ext as "avif" | "webp"].replace("{w}", String(w))} ${w}w`).join(", ");
+    const srcset = (ext: string) => foto.larguras.map((w) => `${midia(foto[ext as "avif" | "webp"].replace("{w}", String(w)))} ${w}w`).join(", ");
     return (
       <picture className={className} style={{ aspectRatio: foto.proporcao, ...style }}>
         <source type="image/avif" srcSet={srcset("avif")} sizes={tamanhos} />
-        <img src={foto.webp.replace("{w}", String(foto.larguras[0]))} srcSet={srcset("webp")} sizes={tamanhos} alt={decorativa ? "" : i.nome} loading="lazy" decoding="async" />
+        <img src={midia(foto.webp.replace("{w}", String(foto.larguras[0])))} srcSet={srcset("webp")} sizes={tamanhos} alt={decorativa ? "" : i.nome} loading="lazy" decoding="async" />
       </picture>
     );
   }

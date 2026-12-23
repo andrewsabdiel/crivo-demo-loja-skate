@@ -3,6 +3,7 @@ import { catalogo, item } from "../dados/catalogo.ts";
 import type { Largura } from "../dados/tipos.ts";
 import { formatarLargura, formatarReais } from "../logica/dinheiro.ts";
 import { useSacola } from "../casca/SacolaContexto.tsx";
+import { parcelamento } from "../logica/montador.ts";
 import { MontagemRolada } from "../montagem/MontagemRolada.tsx";
 import { SeletorLargura } from "./drop/SeletorLargura.tsx";
 import { montarComShape } from "./escolha.ts";
@@ -16,8 +17,8 @@ const ID_SHAPE = "shape-kickflip";
 const AJUDA = 'Mais estreito vira mais rápido; mais largo dá mais apoio. Street e corrimão: 7.75" a 8.0". Pista e bowl: 8.25" a 8.5". Na dúvida, 8.0".';
 
 function parcelas(centavos: number): string | null {
-  const { minimoCentavos, parcelas: n } = catalogo.parcelamento;
-  return centavos >= minimoCentavos ? `${n}x de ${formatarReais(Math.ceil(centavos / n))} sem juros` : null;
+  // a mesma regra do resto da loja (logica/montador.ts), sem o "ou" do começo
+  return parcelamento(centavos)?.replace(/^ou /, "") ?? null;
 }
 
 export function Shape() {

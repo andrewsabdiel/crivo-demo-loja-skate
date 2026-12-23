@@ -10,7 +10,7 @@
   opacity: 1;
   transition: opacity 440ms var(--curva-saida);
 }
-.abe--saindo { opacity: 0; pointer-events: none; }
+.abe--saindo { opacity: 0; } /* segura os toques até sumir: o clique de um toque não pode cair no botão de baixo */
 
 .abe-centro { display: flex; flex-direction: column; align-items: center; gap: var(--espaco-6); width: min(480px, 70vw); }
 .abe-logo { width: 100%; }

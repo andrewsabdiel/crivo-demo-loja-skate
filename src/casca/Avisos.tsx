@@ -47,6 +47,14 @@ export function Avisos() {
   };
 
   const mostrar = visivel && !aberta;
+  const caixa = useRef<HTMLDivElement>(null);
+
+  // Esconder deixa o cartão inerte: se o foco estiver nele, vai antes para o botão da sacola,
+  // senão o navegador o joga no começo da página.
+  const esconder = () => {
+    if (caixa.current?.contains(document.activeElement)) document.getElementById("cab-sacola")?.focus();
+    setVisivel(false);
+  };
 
   return (
     <>
@@ -54,14 +62,15 @@ export function Avisos() {
         {aviso}
       </p>
       <div
+        ref={caixa}
         className={mostrar ? "avi avi--visivel" : "avi"}
         inert={!mostrar}
-        onMouseEnter={pausar}
-        onMouseLeave={retomar}
+        onPointerEnter={(e) => e.pointerType === "mouse" && pausar()}
+        onPointerLeave={(e) => e.pointerType === "mouse" && retomar()}
         onFocus={pausar}
         onBlur={retomar}
         onKeyDown={(e) => {
-          if (e.key === "Escape") setVisivel(false);
+          if (e.key === "Escape") esconder();
         }}
       >
         <div className="avi-cartao">
@@ -77,6 +86,9 @@ export function Avisos() {
                 type="button"
                 className="botao botao--giz avi-botao"
                 onClick={() => {
+                  // a sacola guarda quem a abriu para devolver o foco; o cartão vai ficar inerte,
+                  // então a origem passa a ser o botão da sacola do cabeçalho
+                  document.getElementById("cab-sacola")?.focus();
                   setVisivel(false);
                   abrir();
                 }}
@@ -84,7 +96,7 @@ export function Avisos() {
                 Ver sacola
               </button>
             )}
-            <button type="button" className="avi-fechar" aria-label="Fechar aviso" onClick={() => setVisivel(false)}>
+            <button type="button" className="avi-fechar" aria-label="Fechar aviso" onClick={esconder}>
               <IconeFechar />
             </button>
           </div>
