@@ -1,0 +1,463 @@
+{
+ "_sobre": "Catálogo fictício da demo de skate shop da CRIVO (marca de trabalho: Lasca). Preços em centavos de real. Nada é vendido. Faixas de preço pesquisadas em lojas brasileiras em 19/12/2026; fontes em conceito.md, seção 5.",
+ "marca": "Lasca",
+ "moeda": "BRL",
+ "parcelamento": {
+  "regra": "até 3x sem juros a partir de R$ 150,00",
+  "minimoCentavos": 15000,
+  "parcelas": 3
+ },
+ "tabelaTruck": [
+  {
+   "truckMm": 139,
+   "shapeDe": 7.75,
+   "shapeAte": 8.125
+  },
+  {
+   "truckMm": 149,
+   "shapeDe": 8.25,
+   "shapeAte": 8.6
+  }
+ ],
+ "medidasShape": [
+  {
+   "largura": 7.75,
+   "comprimento": 31.4,
+   "entreEixos": 14.0
+  },
+  {
+   "largura": 8.0,
+   "comprimento": 31.5,
+   "entreEixos": 14.12
+  },
+  {
+   "largura": 8.25,
+   "comprimento": 31.9,
+   "entreEixos": 14.25
+  },
+  {
+   "largura": 8.5,
+   "comprimento": 32.1,
+   "entreEixos": 14.38
+  }
+ ],
+ "filtros": {
+  "tipo": [
+   {
+    "id": "tudo",
+    "rotulo": "Tudo"
+   },
+   {
+    "id": "shape",
+    "rotulo": "Shapes"
+   },
+   {
+    "id": "truck",
+    "rotulo": "Trucks"
+   },
+   {
+    "id": "roda",
+    "rotulo": "Rodas"
+   },
+   {
+    "id": "peca",
+    "rotulo": "Peças",
+    "dica": "lixa, rolamentos e parafina"
+   },
+   {
+    "id": "tenis",
+    "rotulo": "Tênis"
+   },
+   {
+    "id": "roupa",
+    "rotulo": "Roupas"
+   }
+  ],
+  "preco": [
+   {
+    "id": "qualquer",
+    "rotulo": "Qualquer preço"
+   },
+   {
+    "id": "ate100",
+    "rotulo": "Até R$ 100",
+    "maxCentavos": 10000
+   },
+   {
+    "id": "100a300",
+    "rotulo": "R$ 100 a R$ 300",
+    "minCentavos": 10001,
+    "maxCentavos": 30000
+   },
+   {
+    "id": "acima300",
+    "rotulo": "Acima de R$ 300",
+    "minCentavos": 30001
+   }
+  ]
+ },
+ "itens": [
+  {
+   "id": "shape-kickflip",
+   "tipo": "shape",
+   "nome": "Shape Kickflip",
+   "estampa": "Faixa",
+   "motivo": "listras diagonais de faixa de pedestre, tinta gasta",
+   "precoCentavos": 23990,
+   "tamanhos": [
+    "7.75",
+    "8.0",
+    "8.25",
+    "8.5"
+   ],
+   "tamanhoPadrao": "8.0",
+   "linha": "Listras de faixa de pedestre em serigrafia, sobre maple de 7 lâminas.",
+   "specs": [
+    "7 lâminas de maple",
+    "concave médio",
+    "nose e tail simétricos",
+    "8.0\" x 31.5\", entre-eixos 14.12\""
+   ],
+   "noDrop": true,
+   "noMontador": true
+  },
+  {
+   "id": "shape-heelflip",
+   "tipo": "shape",
+   "nome": "Shape Heelflip",
+   "estampa": "Ladrilho",
+   "motivo": "ladrilho hidráulico de calçada antiga, com uma peça faltando",
+   "precoCentavos": 23990,
+   "tamanhos": [
+    "7.75",
+    "8.0",
+    "8.25",
+    "8.5"
+   ],
+   "tamanhoPadrao": "8.0",
+   "linha": "O piso hidráulico da calçada antiga, com uma peça faltando no tail.",
+   "specs": [
+    "7 lâminas de maple",
+    "concave médio",
+    "nose e tail simétricos",
+    "8.0\" x 31.5\", entre-eixos 14.12\""
+   ],
+   "noDrop": true,
+   "noMontador": true,
+   "esgotado": [
+    "8.5"
+   ],
+   "avisoEsgotado": "Esgotado nesta medida. Veja as outras larguras."
+  },
+  {
+   "id": "shape-pop-shove-it",
+   "tipo": "shape",
+   "nome": "Shape Pop Shove-it",
+   "estampa": "Portão",
+   "motivo": "grade de portão de ferro com arabescos",
+   "precoCentavos": 23990,
+   "tamanhos": [
+    "7.75",
+    "8.0",
+    "8.25",
+    "8.5"
+   ],
+   "tamanhoPadrao": "8.25",
+   "linha": "A grade de ferro do portão da esquina, desenhada em traço fino.",
+   "specs": [
+    "7 lâminas de maple",
+    "concave médio",
+    "nose e tail simétricos",
+    "8.25\" x 31.9\", entre-eixos 14.25\""
+   ],
+   "noDrop": true,
+   "noMontador": true
+  },
+  {
+   "id": "shape-tre-flip",
+   "tipo": "shape",
+   "nome": "Shape Tre Flip",
+   "estampa": "Concreto",
+   "motivo": "concreto riscado por truck, logo lascado no tail; edição do drop numerada na lateral",
+   "precoCentavos": 27990,
+   "tamanhos": [
+    "8.0",
+    "8.25",
+    "8.5"
+   ],
+   "tamanhoPadrao": "8.25",
+   "linha": "Edição do drop: concreto riscado de truck, numerada à mão na lateral.",
+   "specs": [
+    "7 lâminas de maple",
+    "concave alto",
+    "lateral pintada e numerada",
+    "8.25\" x 31.9\", entre-eixos 14.25\""
+   ],
+   "noDrop": true,
+   "noMontador": true
+  },
+  {
+   "id": "lixa-ollie",
+   "tipo": "peca",
+   "subtipo": "lixa",
+   "nome": "Lixa Ollie",
+   "precoCentavos": 5490,
+   "tamanhos": [
+    "9\" x 33\""
+   ],
+   "linha": "Grão médio e microfuros que deixam o ar sair na aplicação.",
+   "specs": [
+    "folha de 9\" x 33\"",
+    "grão médio",
+    "microperfurada (sem bolhas)",
+    "preta"
+   ],
+   "noMontador": true,
+   "montador": {
+    "aplicacaoGratis": true
+   }
+  },
+  {
+   "id": "truck-50-50",
+   "tipo": "truck",
+   "nome": "Truck 50-50",
+   "precoCentavos": 27990,
+   "tamanhos": [
+    "139 mm",
+    "149 mm"
+   ],
+   "unidade": "par",
+   "linha": "Par de trucks de alumínio para o dia a dia, de corrimão a bowl.",
+   "specs": [
+    "par",
+    "base e eixo de alumínio",
+    "kingpin de aço",
+    "amortecedores 90A",
+    "139 mm para shapes de 7.75\" a 8.125\"; 149 mm para 8.25\" a 8.6\""
+   ],
+   "noMontador": true
+  },
+  {
+   "id": "truck-crooked",
+   "tipo": "truck",
+   "nome": "Truck Crooked",
+   "precoCentavos": 45990,
+   "tamanhos": [
+    "139 mm",
+    "149 mm"
+   ],
+   "unidade": "par",
+   "linha": "Eixo e kingpin ocos: mais leve que o 50-50 para quem gasta o dia em ledge.",
+   "specs": [
+    "par",
+    "eixo e kingpin ocos",
+    "base de alumínio",
+    "amortecedores 92A",
+    "139 mm para shapes de 7.75\" a 8.125\"; 149 mm para 8.25\" a 8.6\""
+   ],
+   "noMontador": true
+  },
+  {
+   "id": "rodas-manual",
+   "tipo": "roda",
+   "nome": "Rodas Manual",
+   "precoCentavos": 15990,
+   "tamanhos": [
+    "52 mm"
+   ],
+   "unidade": "jogo com 4",
+   "linha": "52 mm e 101A: dura e rápida para piso liso, ledge e corrimão.",
+   "specs": [
+    "jogo com 4",
+    "52 mm",
+    "dureza 101A",
+    "perfil cônico",
+    "uretano"
+   ],
+   "noMontador": true
+  },
+  {
+   "id": "rodas-powerslide",
+   "tipo": "roda",
+   "nome": "Rodas Powerslide",
+   "precoCentavos": 16990,
+   "tamanhos": [
+    "54 mm"
+   ],
+   "unidade": "jogo com 4",
+   "linha": "54 mm e 99A: segura um pouco mais no concreto áspero de pista e bowl.",
+   "specs": [
+    "jogo com 4",
+    "54 mm",
+    "dureza 99A",
+    "perfil clássico",
+    "uretano"
+   ],
+   "noMontador": true
+  },
+  {
+   "id": "rolamentos-fakie",
+   "tipo": "peca",
+   "subtipo": "rolamento",
+   "nome": "Rolamentos Fakie",
+   "precoCentavos": 8990,
+   "tamanhos": [
+    "608"
+   ],
+   "unidade": "jogo com 8",
+   "linha": "Jogo com 8, espaçadores e arruelas, com blindagem que sai para limpar.",
+   "specs": [
+    "jogo com 8",
+    "padrão 608 (8 x 22 x 7 mm)",
+    "4 espaçadores e 8 arruelas",
+    "blindagem de borracha removível"
+   ],
+   "noMontador": true
+  },
+  {
+   "id": "parafina-boardslide",
+   "tipo": "peca",
+   "subtipo": "parafina",
+   "nome": "Parafina Boardslide",
+   "precoCentavos": 1990,
+   "tamanhos": [
+    "80 g"
+   ],
+   "linha": "Barra de 80 g para passar na borda do obstáculo da pista.",
+   "specs": [
+    "barra de 80 g",
+    "para a borda do obstáculo, não para o shape"
+   ]
+  },
+  {
+   "id": "tenis-no-comply",
+   "tipo": "tenis",
+   "nome": "Tênis No Comply",
+   "precoCentavos": 34990,
+   "tamanhos": [
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "linha": "Cano baixo, camurça e sola vulcanizada para sentir o shape no pé.",
+   "specs": [
+    "cano baixo",
+    "cabedal em camurça",
+    "sola vulcanizada",
+    "palmilha com amortecimento",
+    "tamanhos 37 a 44"
+   ]
+  },
+  {
+   "id": "tenis-boneless",
+   "tipo": "tenis",
+   "nome": "Tênis Boneless",
+   "precoCentavos": 42990,
+   "tamanhos": [
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "linha": "Cano médio e sola costurada, com camurça dupla na área do ollie.",
+   "specs": [
+    "cano médio",
+    "sola costurada (cupsole)",
+    "camurça dupla na área do ollie",
+    "tamanhos 37 a 44"
+   ]
+  },
+  {
+   "id": "bone-nollie",
+   "tipo": "roupa",
+   "subtipo": "bone",
+   "nome": "Boné Nollie",
+   "precoCentavos": 13990,
+   "tamanhos": [
+    "Único"
+   ],
+   "linha": "Six panel de sarja, aba curva e fecho de metal.",
+   "specs": [
+    "six panel",
+    "sarja de algodão",
+    "aba curva",
+    "fecho de metal ajustável",
+    "tamanho único"
+   ]
+  },
+  {
+   "id": "camiseta-slappy",
+   "tipo": "roupa",
+   "subtipo": "camiseta",
+   "nome": "Camiseta Slappy",
+   "precoCentavos": 14990,
+   "tamanhos": [
+    "P",
+    "M",
+    "G",
+    "GG"
+   ],
+   "linha": "Malha pesada de algodão com o logo da loja em serigrafia.",
+   "specs": [
+    "100% algodão",
+    "malha de 240 g/m²",
+    "estampa em serigrafia",
+    "P a GG"
+   ]
+  },
+  {
+   "id": "moletom-drop-in",
+   "tipo": "roupa",
+   "subtipo": "moletom",
+   "nome": "Moletom Drop-in",
+   "precoCentavos": 35990,
+   "tamanhos": [
+    "P",
+    "M",
+    "G",
+    "GG"
+   ],
+   "linha": "Canguru flanelado com capuz forrado, para a pista no fim da tarde.",
+   "specs": [
+    "canguru fechado",
+    "moletom flanelado, 80% algodão",
+    "capuz forrado",
+    "P a GG"
+   ]
+  }
+ ],
+ "montador": {
+  "passos": [
+   "shape",
+   "lixa",
+   "truck",
+   "roda",
+   "rolamento"
+  ],
+  "padrao": {
+   "shape": "shape-kickflip",
+   "tamanho": "8.0",
+   "lixa": "lixa-ollie",
+   "truck": "truck-50-50",
+   "truckMm": 139,
+   "roda": "rodas-manual",
+   "rolamento": "rolamentos-fakie"
+  },
+  "inclusoSemCusto": [
+   "8 parafusos de base de 7/8\"",
+   "aplicação da lixa",
+   "montagem"
+  ],
+  "totalPadraoCentavos": 82450,
+  "totalMaximoCentavos": 105450
+ }
+}

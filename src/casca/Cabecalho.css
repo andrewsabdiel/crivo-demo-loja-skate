@@ -1,0 +1,156 @@
+/* Cabeçalho fixo: 72 px no computador, 56 px no celular (+ o corrimão fino de progresso). */
+.cab-pular {
+  position: fixed;
+  top: var(--espaco-2);
+  left: var(--espaco-2);
+  z-index: 130;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo);
+  padding: 0 var(--espaco-4);
+  border-radius: var(--raio-capsula);
+  background: var(--tinta);
+  color: var(--giz);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.cab-pular:focus { transform: none; }
+
+.cab {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  color: var(--tinta);
+  transition: color var(--medio) var(--curva-saida);
+}
+.cab--escuro { color: var(--giz); }
+
+/* faixa de vidro depois de rolar: desfoque real, sem filete embaixo */
+.cab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--vidro-fundo);
+  -webkit-backdrop-filter: var(--vidro-desfoque);
+  backdrop-filter: var(--vidro-desfoque);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--medio) var(--curva-saida), background-color var(--medio);
+}
+.cab--escuro::before { background: var(--vidro-fundo-escuro); }
+.cab--rolado::before { opacity: 1; }
+
+.cab-faixa {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--espaco-6);
+  min-height: 72px;
+  max-width: calc(var(--largura-max) + 2 * var(--margem));
+  margin-inline: auto;
+  padding: 0 var(--margem);
+}
+
+.cab-logo {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  width: 136px;
+  min-height: var(--alvo);
+  color: inherit;
+  text-decoration: none;
+}
+
+.cab-acoes { justify-self: end; display: flex; align-items: center; gap: var(--espaco-3); }
+
+.cab-selo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-height: 32px;
+  padding: 0 var(--espaco-3);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cab-selo-ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--acento); }
+.no-escuro .cab-selo-ponto { background: var(--acento-escuro); }
+
+.cab-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-height: var(--alvo);
+  min-width: var(--alvo);
+  padding: 0 var(--espaco-4);
+  border: 0;
+  border-radius: var(--raio-capsula);
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 2px currentColor;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  transition: transform var(--rapido) var(--curva-saida), background-color var(--rapido);
+}
+.cab-botao:hover { background: color-mix(in oklab, currentColor 10%, transparent); }
+.cab-botao:active { transform: scale(0.97); }
+.cab-sacola { padding: 0 6px 0 var(--espaco-4); }
+.cab-contador {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: var(--raio-capsula);
+  background: var(--acento);
+  color: var(--giz);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+.no-escuro .cab-contador { background: var(--acento-escuro); color: var(--tinta); }
+
+.cab-capitulos { display: none; }
+
+/* corrimão fino de progresso (celular e tablet), decorativo */
+.cab-progresso { display: none; position: relative; height: 18px; margin: 0 var(--margem); }
+.cab-progresso-linha { position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; border-radius: 1px; background: currentColor; opacity: 0.85; }
+.cab-progresso-skate {
+  position: absolute;
+  bottom: 4px;
+  left: calc(var(--cab-progresso) * (100% - 34px));
+  line-height: 0;
+  color: var(--acento);
+}
+.no-escuro .cab-progresso-skate { color: var(--acento-escuro); }
+
+@media (max-width: 1279px) {
+  .cab-selo { display: none; }
+}
+@media (max-width: 1023px) {
+  .cab-faixa { grid-template-columns: minmax(0, 1fr) auto; }
+  .cab .cor { display: none; }
+  .cab-capitulos { display: inline-flex; }
+  .cab-progresso { display: block; }
+}
+@media (max-width: 759px) {
+  .cab-faixa { min-height: 56px; gap: var(--espaco-2); padding-inline-end: var(--espaco-3); }
+  .cab-logo { width: 112px; }
+  .cab-acoes { gap: var(--espaco-2); }
+  .cab-sacola { padding: 0 6px 0 var(--espaco-3); }
+  .cab-sacola-texto { display: none; }
+  .cab-capitulos { padding: 0 var(--espaco-3); }
+}
+@media (max-width: 359px) {
+  .cab-logo { width: 96px; }
+  .cab-capitulos-texto { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cab, .cab::before { transition-duration: var(--rapido); }
+}
+
+/* seção que recebe o foco pelo menu: o foco vai para ela sem desenhar contorno em volta da tela */
+.cab-alvo-foco:focus { outline: none; }

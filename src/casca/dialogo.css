@@ -1,0 +1,54 @@
+/* Folhas e gavetas em <dialog> modal (sacola, capítulos no celular). Entrada por deslocamento, sem dissolve. */
+html:has(dialog.dlg[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+.dlg {
+  border: 0;
+  padding: 0;
+  max-width: 100%;
+  max-height: 100%;
+  color: var(--tinta);
+  background: var(--base);
+  overscroll-behavior: contain;
+  transform: none;
+  opacity: 1;
+  transition: transform 380ms var(--curva-saida), opacity 380ms var(--curva-saida);
+}
+.dlg::backdrop {
+  background: rgb(11 21 28 / 0.55); /* véu de tinta a 55% */
+  opacity: 1;
+  transition: opacity 380ms var(--curva-saida);
+}
+@starting-style {
+  .dlg[open] { transform: var(--dlg-fora); }
+  .dlg[open]::backdrop { opacity: 0; }
+}
+.dlg.dlg-saindo {
+  transform: var(--dlg-fora);
+  transition-duration: 260ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+}
+.dlg.dlg-saindo::backdrop { opacity: 0; transition-duration: 260ms; }
+
+.dlg-lado {
+  --dlg-fora: translateX(100%);
+  margin: 0 0 0 auto;
+  width: min(440px, 100%);
+  height: 100dvh;
+  max-height: 100dvh;
+}
+.dlg-baixo {
+  --dlg-fora: translateY(100%);
+  margin: auto 0 0;
+  width: 100%;
+  border-radius: var(--raio-g) var(--raio-g) 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dlg { --dlg-fora: none; transition: opacity 150ms linear; }
+  .dlg::backdrop { transition: opacity 150ms linear; }
+  @starting-style {
+    .dlg[open] { opacity: 0; }
+  }
+  .dlg.dlg-saindo { opacity: 0; transition-duration: 150ms; }
+  .dlg.dlg-saindo::backdrop { transition-duration: 150ms; }
+}

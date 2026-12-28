@@ -1,0 +1,57 @@
+/* Aviso flutuante de vidro escuro: entra por deslocamento curto, sai em fade. */
+.avi {
+  position: fixed;
+  z-index: 70;
+  left: 50%;
+  bottom: calc(var(--espaco-6) + env(safe-area-inset-bottom));
+  width: min(520px, calc(100% - 2 * var(--espaco-3)));
+  translate: -50% 12px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none; /* só o cartão recebe toque, nunca a caixa em volta */
+  transition: translate var(--medio) var(--curva-saida), opacity var(--medio) var(--curva-saida), visibility 0s linear var(--medio);
+}
+.avi--visivel {
+  translate: -50% 0;
+  opacity: 1;
+  visibility: visible;
+  transition: translate var(--medio) var(--curva-saida), opacity var(--medio) var(--curva-saida), visibility 0s;
+}
+.avi-cartao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-2) var(--espaco-3);
+  padding: var(--espaco-2) var(--espaco-2) var(--espaco-2) var(--espaco-4);
+  border-radius: 26px;
+  color: var(--giz);
+  background: color-mix(in oklab, var(--noite) 80%, transparent);
+  -webkit-backdrop-filter: var(--vidro-desfoque);
+  backdrop-filter: var(--vidro-desfoque);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--giz) 18%, transparent), 0 14px 36px -12px rgb(1 35 47 / 0.5);
+}
+.avi--visivel .avi-cartao { pointer-events: auto; }
+.avi-icone { display: inline-flex; color: var(--acento-escuro); }
+.avi-texto { flex: 1 1 14rem; min-width: 0; font-size: 0.9375rem; font-weight: 600; line-height: 1.35; padding-block: var(--espaco-2); }
+.avi-acoes { display: flex; align-items: center; gap: var(--espaco-1); margin-left: auto; }
+.avi-botao { min-height: var(--alvo); padding: 0 var(--espaco-4); }
+.avi-fechar {
+  display: inline-grid;
+  place-items: center;
+  width: var(--alvo);
+  height: var(--alvo);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--giz);
+}
+.avi-fechar:hover { background: color-mix(in oklab, var(--giz) 12%, transparent); }
+.avi :focus-visible { outline-color: var(--giz); }
+
+/* No celular os capítulos têm barra de compra fixa embaixo: o aviso fica acima dela. */
+@media (max-width: 759px) {
+  .avi { bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avi, .avi--visivel { translate: -50% 0; transition-duration: var(--rapido); }
+}

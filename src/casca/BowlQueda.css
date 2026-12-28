@@ -1,0 +1,10 @@
+.bq { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 420; overflow: hidden; }
+.bq-concreto { fill: var(--base); }
+.bq-borda { fill: none; stroke: var(--base-funda); stroke-width: 10; }
+.bq-coping { fill: var(--giz-apoio); }
+.bq-metal { fill: var(--giz-apagado); }
+.bq-miolo { fill: var(--giz); }
+
+@media (max-width: 759px) {
+  .bq { aspect-ratio: auto; height: 300px; }
+}

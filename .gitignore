@@ -5,3 +5,9 @@ dist/
 desktop.ini
 .perfil*/
 capturas-teste/
+
+# relatórios do npm run qa fora da pasta da CRIVO
+.qa/
+
+# folhas para o responsável aprovar (as imagens aprovadas entram em public/)
+producao/aprovacao-*/

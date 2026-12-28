@@ -1,0 +1,16 @@
+/* Imagem do shape no palco do Drop: ocupa a altura do contêiner. */
+.drop-desenho,
+.drop-foto {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+.drop-foto img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}

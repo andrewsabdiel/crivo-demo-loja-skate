@@ -1,0 +1,73 @@
+.cor { display: flex; justify-content: center; min-width: 0; }
+.cor-trilho { position: relative; width: min(580px, 100%); padding-top: 22px; }
+
+.cor-barra { position: absolute; left: 4px; right: 4px; top: 20px; height: 2px; border-radius: 1px; background: currentColor; }
+.cor-pe { position: absolute; top: 20px; width: 2px; height: 12px; background: currentColor; }
+.cor-pe::after { content: ""; position: absolute; left: -4px; bottom: 0; width: 10px; height: 2px; border-radius: 1px; background: currentColor; }
+.cor-pe--esq { left: 4px; }
+.cor-pe--dir { right: 4px; }
+
+.cor-parafina {
+  position: absolute;
+  top: 17px;
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--acento) 55%, transparent);
+  pointer-events: none;
+  animation: cor-parafina 600ms ease-out forwards;
+}
+.no-escuro .cor-parafina { background: color-mix(in oklab, var(--acento-escuro) 60%, transparent); }
+@keyframes cor-parafina { from { opacity: 1; } to { opacity: 0; } }
+
+.cor-skate {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: calc(100% / var(--cor-n));
+  display: flex;
+  justify-content: center;
+  color: var(--acento);
+  pointer-events: none;
+  transition: transform 560ms var(--curva-mola);
+  will-change: transform;
+}
+.no-escuro .cor-skate { color: var(--acento-escuro); }
+.cor-skate-inclina { display: block; transform-origin: 50% 100%; transition: transform var(--medio) var(--curva-saida); }
+.cor-skate--fade { transition: none; animation: cor-fade 150ms linear; }
+@keyframes cor-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.cor-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cor-n), minmax(0, 1fr));
+}
+.cor-lista li { display: flex; justify-content: center; }
+.cor-lista a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--alvo);
+  min-width: var(--alvo);
+  padding: 6px 8px 0;
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 1.3rem;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0.8;
+  transition: opacity var(--rapido);
+}
+.cor-lista a:hover,
+.cor-lista a[aria-current] { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cor-skate, .cor-skate-inclina { transition: none; }
+  .cor-parafina { display: none; }
+}

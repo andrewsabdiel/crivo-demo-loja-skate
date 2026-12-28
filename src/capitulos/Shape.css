@@ -1,0 +1,183 @@
+/* Capítulo Shape (prefixo sh-). Fundo base; montagem rolada no meio; compra ao lado (computador) ou no pé (celular). */
+.sh { background: var(--base); }
+
+.sh-intro {
+  padding-top: calc(var(--cabecalho) + var(--espaco-12));
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+}
+.sh-h2 {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  font-size: var(--t-display-2);
+  max-width: 14ch;
+}
+.sh-lead {
+  color: var(--apoio);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  max-width: 44ch;
+}
+
+/* ---------- caixa de compra (computador) ---------- */
+.sh-caixa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+}
+.sh-cabeca { display: flex; flex-direction: column; gap: var(--espaco-2); }
+.sh-nome {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  line-height: 1;
+  font-size: clamp(2rem, 1.6rem + 1vw, 2.5rem);
+}
+.sh-desc {
+  color: var(--apoio);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.sh-desc strong { color: var(--tinta); }
+
+.sh-preco {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--espaco-1) var(--espaco-3);
+}
+.sh-valor {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  line-height: 0.9;
+  font-size: 2.25rem;
+  white-space: nowrap;
+}
+.sh-parcela { font-size: var(--t-pequeno); color: var(--apoio); }
+
+.sh-largura {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+}
+.sh-largura .drop-largura { gap: var(--espaco-1); }
+.sh-qual {
+  align-self: flex-start;
+  min-height: var(--alvo);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  font-size: var(--t-pequeno);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sh-ajuda {
+  font-size: var(--t-pequeno);
+  line-height: 1.5;
+  color: var(--apoio);
+  max-width: 44ch;
+  animation: sh-entra var(--medio) var(--curva-saida);
+}
+.sh-ajuda[hidden] { display: none; }
+
+.sh-comprar {
+  width: 100%;
+  min-height: 56px;
+  font-size: 1.3125rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+/* cápsula de vidro "Monte o seu em 5 passos" */
+.sh-monte {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-height: var(--alvo);
+  padding: var(--espaco-3) var(--espaco-3) var(--espaco-3) var(--espaco-4);
+  color: var(--tinta);
+  text-decoration: none;
+  transition: transform var(--rapido) var(--curva-saida);
+}
+.sh-monte:active { transform: scale(0.98); }
+.sh-monte-texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sh-monte-texto strong { font-size: 1.375rem; line-height: 1; }
+.sh-monte-texto span { font-size: 0.8125rem; color: var(--apoio); }
+.sh-monte-seta {
+  flex: none;
+  margin-left: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: var(--tinta);
+  color: var(--giz);
+  transition: transform var(--rapido) var(--curva-saida);
+}
+.sh-monte:hover .sh-monte-seta { transform: translateX(3px); }
+
+/* ---------- barra de compra (celular e tablet) ---------- */
+.sh-barra {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  padding: var(--espaco-3);
+  border-radius: var(--raio-g);
+}
+.sh-barra .drop-largura-legenda {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.sh-barra .drop-largura-nota { display: none; }
+.sh-barra-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+}
+.sh-barra-preco { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sh-barra .sh-valor { font-size: 1.75rem; }
+.sh-barra .sh-parcela { font-size: 0.8125rem; }
+.sh-barra .botao { flex: none; min-width: 8.5rem; }
+
+/* ---------- depois da montagem (celular e tablet) ---------- */
+.sh-coda {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  padding-block: var(--espaco-6) var(--espaco-16);
+  max-width: 40rem;
+}
+.sh-coda-cabeca {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+}
+.sh-coda .sh-monte { margin-top: var(--espaco-2); }
+
+/* quem aparece em cada largura */
+@media (max-width: 1099px) {
+  .sh-caixa { display: none; }
+  .sh-intro { padding-top: calc(var(--cabecalho) + var(--espaco-8)); }
+}
+@media (min-width: 1100px) {
+  .sh-barra, .sh-coda { display: none; }
+  .sh { padding-bottom: var(--espaco-12); }
+}
+@media (max-width: 1099px) and (max-height: 560px) and (orientation: landscape) {
+  .sh-barra { padding: var(--espaco-2); gap: var(--espaco-1); }
+}
+
+@keyframes sh-entra {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-ajuda { animation: none; }
+  .sh-monte, .sh-monte-seta { transition: none; }
+}

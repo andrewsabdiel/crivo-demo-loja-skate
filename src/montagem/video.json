@@ -1,0 +1,57 @@
+{
+  "_sobre": "Gerado por producao/montagem/video.mjs. Vídeo ida e volta: metade de ida (quadros 0 a N-1) e a mesma sequência invertida (N a 2N-1). Tempos em segundos, no início do quadro.",
+  "fps": 30,
+  "quadrosPorMetade": 256,
+  "duracaoMetade": 8.5333,
+  "duracaoTotal": 17.0667,
+  "paradas": {
+    "ida": {
+      "quadros": [
+        0,
+        45,
+        105,
+        150,
+        195,
+        255
+      ],
+      "tempos": [
+        0,
+        1.5,
+        3.5,
+        5,
+        6.5,
+        8.5
+      ]
+    },
+    "volta": {
+      "quadros": [
+        511,
+        466,
+        406,
+        361,
+        316,
+        256
+      ],
+      "tempos": [
+        17.0333,
+        15.5333,
+        13.5333,
+        12.0333,
+        10.5333,
+        8.5333
+      ]
+    }
+  },
+  "arquivos": {
+    "pc": {
+      "src": "midia/montagem/montagem-pc-640.mp4",
+      "largura": 640,
+      "altura": 400
+    },
+    "cel": {
+      "src": "midia/montagem/montagem-pc-640.mp4",
+      "largura": 640,
+      "altura": 400
+    }
+  }
+}
