@@ -3,6 +3,7 @@
 // (useSyncExternalStore com ouvirPedido e pedidoAtual), aplica a estampa e a largura e a página rola até #monte.
 import type { Largura } from "../dados/tipos.ts";
 import { querMenosMovimento } from "./drop/movimento.ts";
+import { rolarAte } from "../rolagem.ts";
 
 export interface PedidoMontagem {
   shapeId: string;
@@ -44,6 +45,6 @@ export function montarComShape(shapeId: string, largura?: Largura): void {
 export function irParaMonte(): void {
   const alvo = document.getElementById("monte");
   if (!alvo) return;
-  alvo.scrollIntoView({ behavior: querMenosMovimento() ? "auto" : "smooth", block: "start" });
+  rolarAte(alvo, { imediato: querMenosMovimento() });
   alvo.querySelector<HTMLElement>("[data-foco-capitulo]")?.focus({ preventScroll: true });
 }

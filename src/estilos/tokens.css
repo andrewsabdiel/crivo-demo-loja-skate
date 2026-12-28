@@ -1,8 +1,11 @@
-/* Lasca: paleta P1 "Bowl de piscina" (escopo §7, paleta/paletas.json) e par de fontes A (§8). */
+/* Lasca: paleta P1 "Bowl de piscina" (escopo §7, paleta/paletas.json) e par de fontes A (§8).
+   28/12/2026: a pedido do responsável, o fundo claro passou do azul-piscina #a9ebf5 para o claro do botão (#ecf8f9),
+   mais perto do branco; os tons de apoio clarearam junto e as superfícies elevadas passaram a branco. */
 :root {
-  --base: #a9ebf5;          /* azul-piscina desbotado: fundo dos capítulos claros */
-  --base-2: #91e0ee;        /* piscina funda: Vitrine */
-  --base-funda: #7fd3e3;
+  --base: #ecf8f9;          /* claro de piscina (o mesmo do botão claro): fundo dos capítulos claros */
+  --base-2: #dcf1f4;        /* um tom abaixo: Vitrine e folha de detalhe */
+  --base-funda: #c4e5eb;    /* bordas, miniaturas vazias, fundo das imagens */
+  --superficie: #ffffff;    /* o que fica por cima do fundo claro: menus, opções marcadas, folhas */
   --noite: #01232f;         /* piscina à noite: Drop e rodapé Bowl */
   --tinta: #0b151c;         /* texto, botão principal, foco */
   --apoio: #283b45;
@@ -56,7 +59,7 @@
   --raio-ladrilho: 4px;
 
   /* vidro (cápsulas e barras): desfoque real, sem filete reto */
-  --vidro-fundo: color-mix(in oklab, var(--giz) 55%, transparent);
+  --vidro-fundo: color-mix(in oklab, var(--superficie) 62%, transparent);
   --vidro-fundo-escuro: color-mix(in oklab, var(--noite) 55%, transparent);
   --vidro-desfoque: blur(18px) saturate(1.4);
   --vidro-brilho: inset 0 1px 0 color-mix(in oklab, white 55%, transparent);

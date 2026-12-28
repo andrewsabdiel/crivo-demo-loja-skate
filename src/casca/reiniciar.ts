@@ -1,5 +1,6 @@
 // "Reiniciar demonstração": esvazia a sacola, volta os capítulos ao começo (App), mostra a Abertura e leva ao topo.
 import { esquecerPedido } from "../capitulos/escolha.ts";
+import { rolarAte } from "../rolagem.ts";
 
 export const EVENTO_REINICIAR = "lasca:reiniciar";
 /** Pedido de demonstração confirmado: a sacola esvaziou. */
@@ -15,6 +16,6 @@ export function reiniciarDemonstracao(esvaziarSacola: () => void): void {
     /* sem armazenamento: nada a limpar */
   }
   history.replaceState(null, "", window.location.pathname + window.location.search);
-  window.scrollTo({ top: 0, behavior: "auto" });
+  rolarAte(0, { imediato: true });
   window.dispatchEvent(new Event(EVENTO_REINICIAR));
 }

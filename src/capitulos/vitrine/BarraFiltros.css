@@ -24,7 +24,7 @@
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   transition: background-color var(--rapido), color var(--rapido), transform var(--rapido) var(--curva-saida);
 }
-.vt-segmento:hover { background: color-mix(in oklab, var(--giz) 70%, transparent); }
+.vt-segmento:hover { background: color-mix(in oklab, var(--superficie) 70%, transparent); }
 .vt-segmento:active { transform: scale(0.97); }
 .vt-segmento[aria-pressed="true"] { background: var(--tinta); color: var(--giz); }
 

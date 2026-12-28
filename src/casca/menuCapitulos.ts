@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { rolarAte } from "../rolagem.ts";
 
 // Capítulos do menu-corrimão, na ordem da página (as âncoras são os ids das seções do App).
 
@@ -14,7 +15,7 @@ export const CAPITULOS = [
 export function irParaCapitulo(id: string, reduzido: boolean): boolean {
   const alvo = document.getElementById(id);
   if (!alvo) return false;
-  alvo.scrollIntoView({ behavior: reduzido ? "auto" : "smooth", block: "start" });
+  rolarAte(alvo, { imediato: reduzido });
   if (!alvo.hasAttribute("tabindex")) {
     alvo.setAttribute("tabindex", "-1");
     alvo.classList.add("cab-alvo-foco");

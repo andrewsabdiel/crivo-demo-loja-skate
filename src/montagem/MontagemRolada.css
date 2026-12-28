@@ -47,7 +47,7 @@
   aspect-ratio: var(--mr-proporcao);
   border-radius: var(--raio-g);
   overflow: hidden;
-  background: color-mix(in oklab, var(--giz) 45%, var(--base));
+  background: color-mix(in oklab, var(--superficie) 45%, var(--base));
   /* isola a pintura: as fotos trocam sem repintar o resto do palco */
   isolation: isolate;
 }

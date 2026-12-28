@@ -6,6 +6,7 @@ import { useMenosMovimento } from "../capitulos/drop/movimento.ts";
 import { CONSULTA_CEL, economizaDados, tocaH264, useFormato } from "./ambiente.ts";
 import { ETAPAS, LARGURAS, caminhoImagem, type FormatoImagem } from "./etapas.ts";
 import { etapaDaRolagem } from "./plano.ts";
+import { rolarAte, rolagemSuave } from "../rolagem.ts";
 import { useMontagem } from "./useMontagem.ts";
 import dadosVideo from "./video.json" with { type: "json" };
 import "./MontagemRolada.css";
@@ -13,7 +14,8 @@ import "./MontagemRolada.css";
 gsap.registerPlugin(ScrollTrigger);
 
 // Montagem guiada pela rolagem: seção alta (um trecho de rolagem por etapa) com o palco preso por position: sticky.
-// O ScrollTrigger só lê a rolagem e faz o snap direcional nas paradas; quem decide o que tocar é o useMontagem.
+// O ScrollTrigger só lê a rolagem; o snap direcional nas paradas é feito pelo Lenis (rolagem suave) quando a
+// rolagem para, ou pelo próprio ScrollTrigger se o Lenis não existir. Quem decide o que tocar é o useMontagem.
 // Modo imagens (só fotos em fade) com movimento reduzido, Save-Data, sem H.264, play() recusado, erro do vídeo,
 // enquanto o vídeo carrega, ou quando o vídeo do formato não tem o mesmo enquadramento das fotos.
 
@@ -72,11 +74,13 @@ export function MontagemRolada({ lado, rotulo = "Montagem do skate" }: { lado?: 
     const el = secao.current;
     if (!el) return;
     const raiz = document.documentElement;
+    const suave = rolagemSuave();
     const st = ScrollTrigger.create({
       trigger: el,
       start: "top top",
       end: "bottom bottom",
-      snap: reduzido
+      // com o Lenis, o snap do ScrollTrigger brigaria com a suavização: quem encaixa é o aoParar abaixo
+      snap: reduzido || suave
         ? undefined
         : { snapTo: 1 / (TOTAL - 1), directional: true, delay: 0.08, duration: { min: 0.25, max: 0.6 }, ease: "power2.inOut" },
       onUpdate: (s) => {
@@ -90,8 +94,18 @@ export function MontagemRolada({ lado, rotulo = "Montagem do skate" }: { lado?: 
       },
     });
     gatilho.current = st;
+    // snap direcional pelo Lenis: quando a rolagem para dentro da seção, encaixa na parada da etapa mostrada
+    const aoParar = () => {
+      if (reduzido || !suave || !st.isActive || forcado.current) return;
+      const alvo = etapaDaRolagem(st.progress, TOTAL, st.direction);
+      const topo = st.start + (alvo / (TOTAL - 1)) * (st.end - st.start);
+      if (Math.abs(window.scrollY - topo) < 2) return;
+      rolarAte(topo, { duracao: 0.55 });
+    };
+    if (suave) ScrollTrigger.addEventListener("scrollEnd", aoParar);
     // quando a altura da página muda, quem recalcula as posições é o rolagem.ts
     return () => {
+      if (suave) ScrollTrigger.removeEventListener("scrollEnd", aoParar);
       st.kill();
       gatilho.current = null;
       // o snap grava scroll-behavior: auto no html e no body e não desfaz
@@ -105,7 +119,7 @@ export function MontagemRolada({ lado, rotulo = "Montagem do skate" }: { lado?: 
       if (!st) return;
       forcado.current = { etapa: k, ate: performance.now() + 1500 };
       irPara(k);
-      window.scrollTo({ top: st.start + (k / (TOTAL - 1)) * (st.end - st.start), behavior: reduzido ? "auto" : "smooth" });
+      rolarAte(st.start + (k / (TOTAL - 1)) * (st.end - st.start), { imediato: reduzido });
     },
     [irPara, reduzido],
   );

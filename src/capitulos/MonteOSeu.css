@@ -75,7 +75,7 @@
   box-shadow: 0 0 0 2px currentColor;
 }
 .monte-passo[data-pronto] .monte-passo-marca { background: var(--tinta); color: var(--giz); box-shadow: none; }
-.monte-passo[data-atual] .monte-passo-marca { background: var(--giz); }
+.monte-passo[data-atual] .monte-passo-marca { background: var(--superficie); }
 .monte-passo-texto { display: flex; flex-direction: column; min-width: 0; }
 .monte-passo-texto strong { font-size: 1rem; }
 .monte-passo-escolha { font-size: 0.8125rem; opacity: 0.85; }

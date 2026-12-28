@@ -15,7 +15,7 @@
   cursor: pointer;
   transition: background-color var(--rapido), box-shadow var(--rapido);
 }
-.ped-opcao:has(input:checked) { background: var(--giz); box-shadow: inset 0 0 0 2px var(--tinta); }
+.ped-opcao:has(input:checked) { background: var(--superficie); box-shadow: inset 0 0 0 2px var(--tinta); }
 .ped-opcao:has(input:focus-visible) { outline: 3px solid var(--tinta); outline-offset: 3px; }
 .ped-opcao input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
 .ped-opcao-texto { display: flex; flex-direction: column; gap: 2px; }
@@ -47,7 +47,7 @@
   max-width: 100%;
   padding: var(--espaco-3) var(--espaco-4);
   border-radius: var(--raio-m) var(--raio-m) var(--raio-m) 4px;
-  background: var(--giz);
+  background: var(--superficie);
   font-size: 0.9375rem;
   line-height: 1.5;
   white-space: pre-line;

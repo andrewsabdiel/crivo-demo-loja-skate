@@ -1,5 +1,6 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { movimentoReduzido } from "./movimento.ts";
+import { pausarRolagem, retomarRolagem } from "../rolagem.ts";
 import "./dialogo.css";
 
 /**
@@ -34,6 +35,7 @@ export function useDialogoAnimado(
         const ativo = document.activeElement;
         origem.current = ativo instanceof HTMLElement && ativo !== document.body ? ativo : null;
         d.showModal();
+        pausarRolagem();
       }
       return;
     }
@@ -54,6 +56,7 @@ export function useDialogoAnimado(
       fecharRef.current();
     };
     const aoFechar = () => {
+      retomarRolagem();
       d.classList.remove("dlg-saindo");
       if (abertaRef.current) fecharRef.current();
       const o = origem.current;

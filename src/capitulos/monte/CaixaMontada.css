@@ -19,7 +19,7 @@
   display: grid;
   place-items: center;
   border-radius: 6px;
-  background: linear-gradient(180deg in oklab, var(--giz), color-mix(in oklab, var(--giz) 82%, var(--base-funda)));
+  background: linear-gradient(180deg in oklab, var(--superficie), color-mix(in oklab, var(--superficie) 82%, var(--base-funda)));
   box-shadow: inset 0 -10px 0 color-mix(in oklab, var(--base-funda) 40%, transparent), 0 24px 40px -22px rgb(1 35 47 / 0.55);
   animation: monte-caixa-desce var(--lento) var(--curva-saida) both;
 }
@@ -31,7 +31,7 @@
   height: 14%;
   z-index: 2;
   border-radius: 6px;
-  background: color-mix(in oklab, var(--giz) 92%, var(--base-funda));
+  background: color-mix(in oklab, var(--superficie) 92%, var(--base-funda));
   box-shadow: 0 6px 10px -6px rgb(1 35 47 / 0.45);
   transform-origin: 50% 100%;
   animation: monte-caixa-fecha var(--lento) var(--curva-saida) 200ms both;

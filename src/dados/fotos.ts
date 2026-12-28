@@ -17,7 +17,21 @@ export interface Foto {
 export const FOTOS: Partial<Record<string, Foto>> = {};
 
 /** Foto do shape no Drop (de pé, visto de baixo). Item sem foto mostra o desenho em SVG. */
-export const FOTOS_DROP: Partial<Record<string, Foto>> = {};
+const shapeDePe = (id: string): Foto => ({
+  avif: `midia/drop/${id}-{w}.avif`,
+  webp: `midia/drop/${id}-{w}.webp`,
+  larguras: [240, 360, 540, 720],
+  proporcao: "9 / 25",
+  transparente: true,
+});
+
+/** Render do Blender (fotos_pecas.py, "drop-<estampa>") convertido por producao/fotos/converter.py. */
+export const FOTOS_DROP: Partial<Record<string, Foto>> = {
+  "shape-kickflip": shapeDePe("shape-kickflip"),
+  "shape-heelflip": shapeDePe("shape-heelflip"),
+  "shape-pop-shove-it": shapeDePe("shape-pop-shove-it"),
+  "shape-tre-flip": shapeDePe("shape-tre-flip"),
+};
 
 /** "4 / 5" -> 0.8 */
 export function razao(proporcao: string): number {

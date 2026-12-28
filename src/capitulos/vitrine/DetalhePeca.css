@@ -101,7 +101,7 @@ html:has(.vt-det[open]) { overflow: hidden; scrollbar-gutter: stable; }
   font-size: 0.9375rem; font-weight: 700; white-space: nowrap;
   transition: background-color var(--rapido), color var(--rapido), transform var(--rapido) var(--curva-saida);
 }
-.vt-det-opcao:hover { background: color-mix(in oklab, var(--giz) 70%, transparent); }
+.vt-det-opcao:hover { background: color-mix(in oklab, var(--superficie) 70%, transparent); }
 .vt-det-opcao:active { transform: scale(0.97); }
 .vt-det-opcao[aria-pressed="true"] { background: var(--tinta); color: var(--giz); }
 .vt-det-opcao[data-esgotado] {

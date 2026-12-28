@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { item } from "../dados/catalogo.ts";
+import { rolarAte } from "../rolagem.ts";
 import { useSacola } from "../casca/SacolaContexto.tsx";
 import { formatarLargura, formatarReais } from "../logica/dinheiro.ts";
 import {
@@ -119,7 +120,7 @@ export function MonteOSeu() {
     // No celular, o botão da barra fica embaixo: traz o começo do passo de volta para a tela.
     const alvo = passoTxtRef.current;
     if (alvo && alvo.getBoundingClientRect().top < 0) {
-      alvo.scrollIntoView({ behavior: querMenosMovimento() ? "auto" : "smooth", block: "start" });
+      rolarAte(alvo, { imediato: querMenosMovimento(), duracao: 0.7 });
     }
   }
 

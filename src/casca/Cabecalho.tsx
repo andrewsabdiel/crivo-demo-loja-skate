@@ -3,6 +3,7 @@ import { useSacola } from "./SacolaContexto.tsx";
 import { useMovimentoReduzido } from "./movimento.ts";
 import { useCapituloAtivo } from "./menuCapitulos.ts";
 import { Logo } from "./Logo.tsx";
+import { rolarAte } from "../rolagem.ts";
 import { Corrimao } from "./Corrimao.tsx";
 import { FolhaCapitulos } from "./FolhaCapitulos.tsx";
 import { IconeMenu, IconeSacola, SkatePerfil } from "./Icones.tsx";
@@ -132,7 +133,7 @@ export function Cabecalho() {
             aria-label="Lasca, voltar ao início"
             onClick={(e) => {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: reduzido ? "auto" : "smooth" });
+              rolarAte(0, { imediato: reduzido });
               history.replaceState(null, "", window.location.pathname + window.location.search);
             }}
           >

@@ -30,7 +30,7 @@
   cursor: inherit;
 }
 .monte-opcao:has(input:checked) {
-  background: var(--giz);
+  background: var(--superficie);
   box-shadow: inset 0 0 0 2px var(--tinta);
 }
 .monte-opcao:has(input:focus-visible) { outline: 3px solid var(--tinta); outline-offset: 3px; }
@@ -81,7 +81,7 @@
   gap: var(--espaco-2);
   padding: var(--espaco-3) var(--espaco-4);
   border-radius: 14px;
-  background: color-mix(in oklab, var(--giz) 70%, transparent);
+  background: color-mix(in oklab, var(--superficie) 70%, transparent);
   box-shadow: inset 0 0 0 1.5px var(--critico);
 }
 .monte-alerta-texto {
