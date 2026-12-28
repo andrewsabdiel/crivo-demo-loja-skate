@@ -90,16 +90,8 @@ export function MontagemRolada({ lado, rotulo = "Montagem do skate" }: { lado?: 
       },
     });
     gatilho.current = st;
-    // a altura do que vem antes muda (fontes, imagens, capítulos carregando): recalcula as posições
-    let espera = 0;
-    const ro = new ResizeObserver(() => {
-      cancelAnimationFrame(espera);
-      espera = requestAnimationFrame(() => ScrollTrigger.refresh());
-    });
-    ro.observe(document.body);
+    // quando a altura da página muda, quem recalcula as posições é o rolagem.ts
     return () => {
-      ro.disconnect();
-      cancelAnimationFrame(espera);
       st.kill();
       gatilho.current = null;
       // o snap grava scroll-behavior: auto no html e no body e não desfaz
@@ -128,14 +120,17 @@ export function MontagemRolada({ lado, rotulo = "Montagem do skate" }: { lado?: 
 
   // modo imagens: a foto anterior fica embaixo enquanto a nova entra (troca sem clarão)
   const [anterior, setAnterior] = useState<number | null>(null);
-  const ultima = useRef(etapa);
+  const [ultima, setUltima] = useState(etapa);
+  // na própria renderização, e não num efeito: senão a anterior some por um quadro antes de voltar por baixo
+  if (ultima !== etapa) {
+    setUltima(etapa);
+    setAnterior(ultima);
+  }
   useEffect(() => {
-    if (ultima.current === etapa) return;
-    setAnterior(ultima.current);
-    ultima.current = etapa;
+    if (anterior === null) return;
     const t = window.setTimeout(() => setAnterior(null), 400);
     return () => window.clearTimeout(t);
-  }, [etapa]);
+  }, [anterior, etapa]);
 
   const atual = ETAPAS[destino];
   const parada = ETAPAS[etapa];

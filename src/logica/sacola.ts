@@ -33,6 +33,16 @@ export function chaveDe(itemId: string, tamanho?: string): string {
 
 export const QUANTIDADE_MAXIMA = 9;
 
+/** A linha já está no máximo: somar mais uma não muda nada, então a loja avisa em vez de dizer "adicionado". */
+export function noLimite(estado: EstadoSacola, itemId: string, tamanho?: string): boolean {
+  const linha = estado.linhas.find((l) => l.chave === chaveDe(itemId, tamanho));
+  return linha !== undefined && linha.quantidade >= QUANTIDADE_MAXIMA;
+}
+
+export function avisoLimite(nome: string): string {
+  return `${nome} já está com ${QUANTIDADE_MAXIMA} unidades na sacola, o máximo por peça.`;
+}
+
 export function sacola(estado: EstadoSacola, acao: AcaoSacola): EstadoSacola {
   switch (acao.tipo) {
     case "adicionar": {

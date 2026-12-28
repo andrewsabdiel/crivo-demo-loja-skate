@@ -93,6 +93,9 @@
 
 .bowl-creditos ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--espaco-1); font-size: 0.8125rem; color: var(--giz-apagado); max-width: 72ch; }
 
+.bowl-credito-link { padding-block: 4px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.bowl-credito-link:hover { color: var(--giz); }
+
 .bowl-fim {
   display: flex;
   flex-wrap: wrap;

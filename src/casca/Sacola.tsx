@@ -9,6 +9,7 @@ import { formatarReais } from "../logica/dinheiro.ts";
 import { QUANTIDADE_MAXIMA, type LinhaSacola } from "../logica/sacola.ts";
 import { movimentoReduzido } from "./movimento.ts";
 import { irParaCapitulo } from "./menuCapitulos.ts";
+import { EVENTO_PEDIDO_FECHADO } from "./reiniciar.ts";
 import "./Sacola.css";
 
 // Sacola em gaveta: <dialog> modal, 440 px pela direita no computador, folha de baixo até 92% no celular.
@@ -153,6 +154,7 @@ export function Sacola() {
   const confirmar = (_modo: ModoEntrega) => {
     setEtapa("fim");
     enviar({ tipo: "esvaziar" });
+    window.dispatchEvent(new Event(EVENTO_PEDIDO_FECHADO));
   };
 
   const temMontagem = estado.linhas.some((l) => ehMontagem(l) || itemDoCatalogo(l.itemId)?.tipo === "shape");

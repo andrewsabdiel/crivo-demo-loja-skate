@@ -161,7 +161,7 @@ export function Bowl() {
         </h2>
         <div className="bowl-miolo">
           <div className="bowl-topo">
-            <ProximoDrop />
+            <ProximoDrop key={`proximo-${rodada}`} />
             <section className="bowl-ajuda" aria-labelledby={`${idTitulo}-ajuda`}>
               <h3 id={`${idTitulo}-ajuda`} className="bowl-sobretitulo">
                 Ajuda
@@ -222,7 +222,17 @@ export function Bowl() {
             </h3>
             <ul>
               <li>Loja de demonstração feita pela CRIVO. Nenhum produto está à venda e nenhum pedido é enviado.</li>
-              <li>Skate em 3D: 'Enjoi Skateboard Pack', de Olof CG, CC BY 4.0, modificado pela CRIVO.</li>
+              <li>
+                Skate em 3D:{" "}
+                <a className="bowl-credito-link" href="https://sketchfab.com/3d-models/enjoi-skateboard-pack-c98e688369eb476ea052a1228969f55e" target="_blank" rel="noopener noreferrer">
+                  'Enjoi Skateboard Pack'<span className="so-leitor"> (abre em outra aba)</span>
+                </a>
+                , de Olof CG,{" "}
+                <a className="bowl-credito-link" href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener noreferrer">
+                  CC BY 4.0<span className="so-leitor"> (abre em outra aba)</span>
+                </a>
+                . Modificado pela CRIVO: gráficos de marca removidos, materiais e texturas trocados.
+              </li>
               <li>Fontes: Sofia Sans Extra Condensed e Schibsted Grotesk, SIL Open Font License.</li>
             </ul>
           </section>

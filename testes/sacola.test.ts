@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { sacola, sacolaVazia, totalCentavos, quantidadeTotal, chaveDe, QUANTIDADE_MAXIMA, type EstadoSacola } from "../src/logica/sacola.ts";
+import { sacola, sacolaVazia, totalCentavos, quantidadeTotal, chaveDe, QUANTIDADE_MAXIMA, noLimite, type EstadoSacola } from "../src/logica/sacola.ts";
 import { formatarReais } from "../src/logica/dinheiro.ts";
 
 const shape = { itemId: "shape-kickflip", nome: "Shape Kickflip", tamanho: "8.0", precoCentavos: 23990 };
@@ -68,4 +68,12 @@ test("total e quantidade somam preço vezes quantidade", () => {
 test("formatarReais usa espaço normal", () => {
   assert.equal(formatarReais(82450), "R$ 824,50");
   assert.equal(formatarReais(105450), "R$ 1.054,50");
+});
+
+test("noLimite avisa só na linha que já tem 9, separando por tamanho", () => {
+  const e = sacola(com(lixa), { tipo: "adicionar", linha: { ...shape, quantidade: 9 } });
+  assert.equal(noLimite(e, shape.itemId, "8.0"), true);
+  assert.equal(noLimite(e, shape.itemId, "8.25"), false);
+  assert.equal(noLimite(e, lixa.itemId), false);
+  assert.equal(noLimite(sacolaVazia, shape.itemId, "8.0"), false);
 });

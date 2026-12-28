@@ -116,7 +116,9 @@ export function useMontagem(video: RefObject<HTMLVideoElement | null>, src: stri
       if (v.paused) {
         v.play().then(
           () => vigiar(v),
-          () => {
+          (erro: unknown) => {
+            // A própria montagem pausou antes de o vídeo começar (rolagem rápida): não é falha, o vídeo continua valendo.
+            if (erro instanceof DOMException && erro.name === "AbortError") return;
             // Modo de Pouca Energia do iOS, aba em segundo plano ou política de autoplay: segue só com imagens.
             pararVigia(v);
             setFalhou(true);

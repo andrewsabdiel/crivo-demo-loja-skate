@@ -1,4 +1,4 @@
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { item } from "../dados/catalogo.ts";
 import { useSacola } from "../casca/SacolaContexto.tsx";
 import { formatarLargura, formatarReais } from "../logica/dinheiro.ts";
@@ -20,6 +20,7 @@ import {
 } from "../logica/montador.ts";
 import { sacola, totalCentavos, type AcaoSacola, type LinhaSacola } from "../logica/sacola.ts";
 import { ETAPAS } from "../montagem/etapas.ts";
+import { EVENTO_PEDIDO_FECHADO } from "../casca/reiniciar.ts";
 import { Icone } from "./drop/icones.tsx";
 import { querMenosMovimento } from "./drop/movimento.ts";
 import { ouvirPedido, pedidoAtual } from "./escolha.ts";
@@ -74,6 +75,22 @@ export function MonteOSeu() {
     setRevendo(false);
     setAnuncio(`${item(novo.shapeId).nome} ${novo.largura} escolhido. Passo 1 de ${PASSOS.length}, Shape.`);
   }
+
+  // Pedido fechado: a montagem pronta saiu da sacola, então o capítulo volta ao começo. Uma montagem no meio fica.
+  const pronta = feito || revendo;
+  useEffect(() => {
+    if (!pronta) return;
+    const recomecar = () => {
+      setM(montagemPadrao());
+      setIndice(0);
+      setFeito(false);
+      setManter(false);
+      setRevendo(false);
+      setAnuncio("");
+    };
+    window.addEventListener(EVENTO_PEDIDO_FECHADO, recomecar);
+    return () => window.removeEventListener(EVENTO_PEDIDO_FECHADO, recomecar);
+  }, [pronta]);
 
   const passo = PASSOS[indice];
   const ultimo = indice === PASSOS.length - 1;

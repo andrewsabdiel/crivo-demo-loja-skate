@@ -5,7 +5,7 @@ import { useSacola } from "../casca/SacolaContexto.tsx";
 import { formatarReais } from "../logica/dinheiro.ts";
 import { tamanhoInicial } from "../logica/filtros.ts";
 import { parcelamento } from "../logica/montador.ts";
-import { sacola, totalCentavos, type AcaoSacola } from "../logica/sacola.ts";
+import { avisoLimite, noLimite, sacola, totalCentavos, type AcaoSacola } from "../logica/sacola.ts";
 import { CapsulaEstampas } from "./drop/CapsulaEstampas.tsx";
 import { ImagemShapeDrop } from "./drop/ImagemShapeDrop.tsx";
 import { SeletorLargura, situacaoLargura } from "./drop/SeletorLargura.tsx";
@@ -103,6 +103,10 @@ export function Drop() {
   }
 
   function adicionar() {
+    if (noLimite(estado, shape.id, larguraAtual)) {
+      avisar(avisoLimite(shape.nome));
+      return;
+    }
     const acao: AcaoSacola = {
       tipo: "adicionar",
       linha: { itemId: shape.id, nome: shape.nome, tamanho: larguraAtual, precoCentavos: shape.precoCentavos },

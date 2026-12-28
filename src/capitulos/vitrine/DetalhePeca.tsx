@@ -4,6 +4,7 @@ import { ImagemPeca } from "../../casca/ImagemPeca.tsx";
 import { useSacola } from "../../casca/SacolaContexto.tsx";
 import { formatarReais } from "../../logica/dinheiro.ts";
 import { esgotado, tamanhoInicial } from "../../logica/filtros.ts";
+import { avisoLimite, noLimite } from "../../logica/sacola.ts";
 import { parcelamento } from "../../logica/montador.ts";
 import { falaTamanho, legendaTamanhos, rotuloTamanho, textoAdicionado } from "./textos.ts";
 import "./DetalhePeca.css";
@@ -152,7 +153,7 @@ interface PropsConteudo {
 }
 
 function Conteudo({ item, fechar, alca, avisarDepois }: PropsConteudo) {
-  const { enviar } = useSacola();
+  const { estado, enviar } = useSacola();
   const tamanhos = item.tamanhos ?? [];
   const escolhe = tamanhos.length > 1;
   const [tamanho, setTamanho] = useState<string | undefined>(escolhe ? tamanhoInicial(item) : tamanhos[0]);
@@ -178,6 +179,11 @@ function Conteudo({ item, fechar, alca, avisarDepois }: PropsConteudo) {
     if (tamanhos.length > 0 && !tamanho) {
       setErro(true);
       setTocouEsgotado(null);
+      return;
+    }
+    if (noLimite(estado, item.id, tamanho)) {
+      avisarDepois(avisoLimite(item.nome));
+      fechar();
       return;
     }
     enviar({ tipo: "adicionar", linha: { itemId: item.id, nome: item.nome, tamanho, precoCentavos: item.precoCentavos } });

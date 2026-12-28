@@ -3,6 +3,7 @@ import { gsap } from "gsap";
 import { catalogo } from "../dados/catalogo.ts";
 import type { FiltroTipo, Item } from "../dados/tipos.ts";
 import { contarPorTipo, filtrarItens } from "../logica/filtros.ts";
+import { avisoLimite, noLimite } from "../logica/sacola.ts";
 import { useSacola } from "../casca/SacolaContexto.tsx";
 import { BarraFiltros } from "./vitrine/BarraFiltros.tsx";
 import { Ladrilho } from "./vitrine/Ladrilho.tsx";
@@ -51,7 +52,7 @@ function posesDaPilha(ladrilhos: HTMLElement[], grade: HTMLElement): Pose[] {
 }
 
 export function Vitrine() {
-  const { enviar, avisar } = useSacola();
+  const { estado, enviar, avisar } = useSacola();
   const [tipo, setTipo] = useState<IdTipo>("tudo");
   const [precoId, setPrecoId] = useState<string>(PRECO_PADRAO);
   const [aberto, setAberto] = useState<Item | null>(null);
@@ -75,7 +76,7 @@ export function Vitrine() {
     const els = pecas();
     if (els.length === 0) return; // estado vazio: nada a arrumar (e o GSAP reclama de lista vazia)
     gsap.killTweensOf([...els, ...textosDe(els)]);
-    gsap.set(els, { clearProps: "transform,zIndex" });
+    gsap.set(els, { clearProps: "opacity,transform,zIndex" });
     gsap.set(textosDe(els), { clearProps: "opacity" });
   }, []);
 
@@ -181,6 +182,10 @@ export function Vitrine() {
   }
 
   function adicionarDireto(item: Item, tamanho?: string) {
+    if (noLimite(estado, item.id, tamanho)) {
+      avisar(avisoLimite(item.nome));
+      return;
+    }
     enviar({ tipo: "adicionar", linha: { itemId: item.id, nome: item.nome, tamanho, precoCentavos: item.precoCentavos } });
     avisar(textoAdicionado(item, tamanho));
   }

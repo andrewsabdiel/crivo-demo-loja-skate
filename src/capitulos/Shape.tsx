@@ -4,6 +4,7 @@ import type { Largura } from "../dados/tipos.ts";
 import { formatarLargura, formatarReais } from "../logica/dinheiro.ts";
 import { useSacola } from "../casca/SacolaContexto.tsx";
 import { parcelamento } from "../logica/montador.ts";
+import { avisoLimite, noLimite } from "../logica/sacola.ts";
 import { MontagemRolada } from "../montagem/MontagemRolada.tsx";
 import { SeletorLargura } from "./drop/SeletorLargura.tsx";
 import { montarComShape } from "./escolha.ts";
@@ -25,13 +26,17 @@ export function Shape() {
   const shape = item(ID_SHAPE);
   const [largura, setLargura] = useState<Largura>((shape.tamanhoPadrao ?? "8.0") as Largura);
   const [ajuda, setAjuda] = useState(false);
-  const { enviar, avisar } = useSacola();
+  const { estado, enviar, avisar } = useSacola();
   const idAjuda = useId();
   const idAjudaCel = useId();
   const preco = formatarReais(shape.precoCentavos);
   const parcela = parcelas(shape.precoCentavos);
 
   const adicionar = () => {
+    if (noLimite(estado, shape.id, largura)) {
+      avisar(avisoLimite(shape.nome));
+      return;
+    }
     enviar({ tipo: "adicionar", linha: { itemId: shape.id, nome: shape.nome, tamanho: largura, precoCentavos: shape.precoCentavos } });
     avisar(`${shape.nome} ${formatarLargura(largura)} adicionado à sacola.`);
   };

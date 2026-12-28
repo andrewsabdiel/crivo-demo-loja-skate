@@ -12,6 +12,7 @@ export interface PedidoMontagem {
 }
 
 let pedido: PedidoMontagem | null = null;
+let contador = 0;
 const ouvintes = new Set<() => void>();
 
 export function ouvirPedido(aviso: () => void): () => void {
@@ -25,9 +26,15 @@ export function pedidoAtual(): PedidoMontagem | null {
   return pedido;
 }
 
+/** Ao reiniciar a demonstração, o "Monte o seu" volta ao padrão em vez de reaplicar o último shape pedido. */
+export function esquecerPedido(): void {
+  pedido = null;
+  ouvintes.forEach((aviso) => aviso());
+}
+
 /** Leva a estampa (e a largura, se escolhida) para o "Monte o seu" e rola até ele. */
 export function montarComShape(shapeId: string, largura?: Largura): void {
-  pedido = { shapeId, largura, n: (pedido?.n ?? 0) + 1 };
+  pedido = { shapeId, largura, n: ++contador };
   ouvintes.forEach((aviso) => aviso());
   // Um quadro depois, para o MonteOSeu já ter trocado a estampa quando a rolagem começar.
   requestAnimationFrame(irParaMonte);
