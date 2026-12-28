@@ -1,13 +1,11 @@
 import type { CSSProperties } from "react";
 import { corDaPeca, item as buscar } from "../dados/catalogo.ts";
+import { FOTOS } from "../dados/fotos.ts";
 import { midia } from "../midia.ts";
 
-// Imagem de uma peça. PROVISÓRIO: enquanto as fotos realistas (Blender e Gemini) não existem,
-// mostra um ladrilho na cor da peça com o nome. Quem usa não precisa mudar nada quando as fotos chegarem:
-// basta preencher FOTOS com as fontes de cada item.
-
-export interface FontesFoto { avif: string; webp: string; larguras: number[]; proporcao: string }
-export const FOTOS: Partial<Record<string, FontesFoto>> = {};
+// Imagem de uma peça. Enquanto a foto realista (Blender e Gemini) não existe, mostra um ladrilho
+// na cor da peça com o nome. Quem usa não precisa mudar nada quando as fotos chegarem:
+// basta preencher FOTOS em src/dados/fotos.ts.
 
 const ROTULO: Record<string, string> = { shape: "shape", truck: "truck", roda: "rodas", peca: "peça", tenis: "tênis", roupa: "roupa" };
 

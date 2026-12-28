@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test \"testes/*.test.ts\"",
-    "postbuild": "node -e \"require('node:fs').copyFileSync('dist/index.html','dist/404.html')\""
+    "postbuild": "node -e \"require('node:fs').copyFileSync('dist/index.html','dist/404.html')\"",
+    "qa": "node producao/qa/qa-completo.mjs",
+    "qa:imagens": "node producao/qa/qa-imagens.mjs"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",

@@ -5,3 +5,6 @@ dist/
 desktop.ini
 .perfil*/
 capturas-teste/
+
+# relatórios do npm run qa fora da pasta da CRIVO
+.qa/
